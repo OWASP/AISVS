@@ -46,6 +46,7 @@ Enforce access decisions across users, agents, tools, and resources using policy
 | Inter-agent task delegation restricted by an explicit authorization policy | C9.5.5 |
 | Re-evaluation of backend authorization on every privileged action in long-running sessions | C9.5.6 |
 | Delegated authority never exceeding the delegating agent's current authority | C9.5.7 |
+| Delegation chains no longer than the maximum depth set by the originating principal's grant | C9.5.9 |
 | Runtime blocks an agent action when its policy decision point does not return a decision within the defined timeout | C9.5.8 |
 | Scope-filtered MCP tool discovery (tools/list returns only authorized tools) | C10.2.4 |
 | Per-invocation MCP access control validating both the tool and the supplied argument values | C10.2.5 |
@@ -194,6 +195,7 @@ Bound consumption to prevent abuse, runaway execution, denial of service, and mo
 | --- | --- |
 | Per-tool quotas and timeouts (CPU, memory, disk, egress, execution time) | C9.1.1 |
 | Per-execution budgets (maximum recursion depth, token use, monetary spend) enforced by the runtime | C9.1.2 |
+| Principal-level quotas and budgets enforced across all agent instances acting for that principal, not per instance | C9.1.4 |
 | Per-principal and global inference rate limits sized to the extraction threat model, not a generic API throttle | C11.2.2 |
 
 **Common pitfalls:** rate-limiting per endpoint but not per agent session; ignoring tool fan-out when sizing budgets; treating extraction defense as ordinary throttling.
@@ -377,6 +379,7 @@ Capture security-relevant events with sufficient context and integrity for foren
 | Logging of RAG pipeline retrieval events (query, documents retrieved, knowledge source) | C12.1.4 |
 | Audit logs capturing the approval chain for security-critical proactive actions (approver identity, timestamp, parameters, outcome) | C12.4.2 |
 | Logging of kill-switch activations and override commands | C12.4.3 |
+| Outcome of each privileged agent action (executed, not executed, unknown) recorded by a component independent of the agent and the policy decision point, separately from the authorization decision | C12.4.4 |
 | Immutable audit records for all model changes | C12.5.3 |
 
 **Common pitfalls:** logging prompts without redaction; using mutable log storage without integrity protection; logging agent actions and approvals but not human-initiated overrides such as kill-switch activations.
