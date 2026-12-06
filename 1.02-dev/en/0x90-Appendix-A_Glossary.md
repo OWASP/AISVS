@@ -210,6 +210,8 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 
 * **OPA (Open Policy Agent)** – An open-source, general-purpose policy engine that evaluates authorization and admission control policies written in Rego, enabling unified policy enforcement across applications, APIs, and infrastructure.
 
+* **Out-of-Band Channel** – A path for control commands, such as kill-switch commands, that the agent runtime cannot access or suppress. This includes the route and credentials the commands use.
+
 * **PDP (Policy Decision Point)** – A component in a policy enforcement architecture that evaluates authorization requests against defined policies and returns an allow or deny decision. In agentic AI systems, the PDP is isolated from the agent's execution environment to prevent a compromised agent from influencing its own authorization decisions.
 
 * **PII (Personally Identifiable Information)** – Any information that can be used to identify, contact, or locate a specific individual, either alone or combined with other data.
