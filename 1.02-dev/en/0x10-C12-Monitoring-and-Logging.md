@@ -56,6 +56,7 @@ Security threats arising from proactive (agent-initiated) behavior must be detec
 | **12.4.1** | **Verify that** autonomous action triggers include proactive behavior-pattern analysis, security evaluation, and threat-landscape assessment. | 2 |
 | **12.4.2** | **Verify that** audit logs capture security-critical proactive actions, including approver identity, timestamp, action parameters, and decision outcomes. | 2 |
 | **12.4.3** | **Verify that** kill-switch activations and override commands are logged. | 2 |
+| **12.4.4** | **Verify that** a component independent of both the agent and the policy decision point records the outcome of each privileged agent action (executed, not executed, or unknown) separately from the authorization decision, and records any outcome it has not confirmed as unknown. | 3 |
 
 ---
 

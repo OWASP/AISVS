@@ -15,6 +15,7 @@ Runtime expansion (recursion, concurrency, cost) must be bounded, with safe halt
 | **9.1.1** | **Verify that** per-tool quotas and timeouts (e.g., CPU, memory, disk, egress, and execution time) are enforced by the runtime. | 1 |
 | **9.1.2** | **Verify that** per-execution budgets (e.g., max recursion depth, token use, and monetary spend) are enforced by the runtime. | 1 |
 | **9.1.3** | **Verify that** a swarm-level kill-switch exists that can halt all active agent instances. | 2 |
+| **9.1.4** | **Verify that** quotas and budgets set for a principal are enforced across all agent instances acting on that principal's behalf, including short-lived instances, rather than per instance. | 2 |
 
 ---
 
@@ -88,6 +89,7 @@ Every action must be authorized at execution time and constrained by scope.
 | **9.5.6** | **Verify that** long-running agent sessions re-evaluate current backend authorization policy on every privileged action. | 3 |
 | **9.5.7** | **Verify that** authority derived through delegation never exceeds the delegating agent's current authority. | 2 |
 | **9.5.8** | **Verify that** when the policy decision point for an agent action does not return a decision within the defined timeout, the runtime blocks the action. | 2 |
+| **9.5.9** | **Verify that** the runtime rejects any delegation or action whose delegation chain is longer than the maximum depth set by the originating principal's grant. | 2 |
 
 ---
 
