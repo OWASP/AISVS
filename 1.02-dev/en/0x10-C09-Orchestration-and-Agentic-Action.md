@@ -98,6 +98,8 @@ Every action must be authorized at execution time and constrained by scope.
 
 Shutdown and graceful degradation paths must remain under human control, with mechanisms that stay reliable and are exercised over time.
 
+For systems whose model output drives a physical actuator, C13.3 adds requirements that tie the kill-switch to stopping motion.
+
 | # | Description | Level |
 | :--: | --- | :---: |
 | **9.6.1** | **Verify that** a manual kill-switch mechanism exists to immediately halt AI model inference and outputs. | 1 |

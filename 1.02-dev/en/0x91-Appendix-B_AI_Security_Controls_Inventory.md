@@ -4,7 +4,7 @@
 
 This appendix is a consolidated, developer-facing inventory of the security controls mandated across the AISVS requirements. Controls are grouped by control family so an implementer can find all related defenses in one place, regardless of which chapter defines them, and each control links back to the AISVS requirement IDs that mandate it.
 
-This inventory is non-normative. It reorganizes existing requirements for ease of implementation and does not add, remove, or change any requirement. The requirement chapters (C1 through C12) remain the source of truth. Requirement IDs are written in canonical `C{chapter}.{section}.{requirement}` form (for example, `C5.1.2`). Every numbered requirement in the standard appears in exactly one control family below, so the inventory can be checked for completeness against the chapters.
+This inventory is non-normative. It reorganizes existing requirements for ease of implementation and does not add, remove, or change any requirement. The requirement chapters (C1 through C13) remain the source of truth. Requirement IDs are written in canonical `C{chapter}.{section}.{requirement}` form (for example, `C5.1.2`). Every numbered requirement in the standard appears in exactly one control family below, so the inventory can be checked for completeness against the chapters.
 
 ---
 
@@ -182,6 +182,7 @@ Constrain, filter, and validate model outputs before they reach users or downstr
 | Detection and blocking of responses that disclose system prompt content or backend data | C7.3.2 |
 | Prevention of model-generated output triggering outbound requests | C7.3.3 |
 | Detection of hidden, encoded, or misleading output (homoglyphs, formatting, metadata, structured fields) | C7.3.4 |
+| Motion limits (keep-out regions, speed, commanded force or torque) checked outside the model's control against the motion each command would produce, including units, joint type, and operating mode, with a limit configuration the model and agent runtime cannot change | C13.2.1 |
 
 **Common pitfalls:** enforcing stop sequences in batch mode but not on streaming output; leaking the system prompt through paraphrase; treating a confidence score as available when the provider does not expose one.
 
@@ -362,6 +363,7 @@ Test for and defend against evasion, membership inference, model inversion, extr
 | Model watermarking or fingerprinting so unauthorized copies can be identified | C11.3.3 |
 | Server-side constraints on caller-supplied sampling and decoding parameters, with out-of-policy values rejected | C11.3.5 |
 | Poisoning detection and human review gates protecting the safety-violation feedback pipeline | C11.4.3 |
+| Adversarial evaluation of actuating systems scored by a failure predicate over robot or simulator state, not over model output | C13.1.1 |
 
 **Common pitfalls:** testing only known jailbreak patterns without adaptive attacks; not re-running the alignment suite after model updates; exposing raw confidence vectors that accelerate extraction.
 
@@ -438,6 +440,8 @@ Require human approval for high-impact actions and provide reliable, exercised s
 | MCP client consent and authorization bound to the approved server connection endpoint, with user re-approval before further interaction after an endpoint change | C10.4.10 |
 | Explicit user consent and full-URL display before opening a URL-mode MCP elicitation target, with no pre-fetch of the URL or its metadata | C10.4.20 |
 | Local MCP server approval bound to its launch configuration, with re-approval before launch when that configuration changes | C10.4.22 |
+| Kill-switch on an embodied AI system that discards all unexecuted model actions, including those held by the motion controller, and brings the actuators to standstill through a defined stop category without further model output | C13.3.1 |
+| Resumption after any stop, including stops outside the kill-switch, only from model output computed from post-resume observations | C13.3.2 |
 
 **Common pitfalls:** documenting a high-risk action policy never wired to a runtime gate; binding approval to parameters without binding to identity or context; defaulting to fail-open when the approver does not respond; assuming an in-band kill-switch will work against a compromised agent; implementing a kill-switch that is never exercised.
 
