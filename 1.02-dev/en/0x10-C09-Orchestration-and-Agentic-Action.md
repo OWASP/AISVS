@@ -103,7 +103,7 @@ Shutdown and graceful degradation paths must remain under human control, with me
 | **9.6.1** | **Verify that** a manual kill-switch mechanism exists to immediately halt AI model inference and outputs. | 1 |
 | **9.6.2** | **Verify that** when a human-approval gate is not satisfied within the defined approval time, the system blocks the pending action. | 2 |
 | **9.6.3** | **Verify that** kill-switch commands are implemented through an out-of-band channel that is isolated from the agent runtime. | 3 |
-| **9.6.4** | **Verify that** a component outside the agent runtime monitors the kill-switch command path, using the halt command's own credentials, route, and authorization without halting the agent, and raises an alert the agent runtime cannot suppress when the path fails or the monitor stops reporting. | 2 |
+| **9.6.4** | **Verify that** monitoring independent of the agent runtime detects failures in the kill-switch command path, including loss of connectivity or authorization, and that failures or interruptions in monitoring trigger alerts the agent runtime cannot suppress. | 3 |
 
 ---
 
