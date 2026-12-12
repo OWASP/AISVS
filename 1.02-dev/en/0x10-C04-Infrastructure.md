@@ -55,3 +55,4 @@ Distributed AI deployments, including edge computing, federated learning, and mu
 * [NIST SP 800-190: Application Container Security Guide](https://csrc.nist.gov/pubs/sp/800/190/final)
 * [NSA/CISA Kubernetes Hardening Guidance](https://www.cisa.gov/news-events/alerts/2022/03/15/updated-kubernetes-hardening-guide)
 * [Confidential Computing Consortium](https://confidentialcomputing.io/)
+* [MITRE ATLAS: Full AI Model Access (AML.T0044)](https://atlas.mitre.org/techniques/AML.T0044)
