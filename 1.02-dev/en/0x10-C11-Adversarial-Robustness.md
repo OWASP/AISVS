@@ -10,6 +10,8 @@ This chapter addresses keeping AI systems reliable and abuse-resistant when faci
 
 Model resilience to manipulated inputs designed to cause misclassification or policy bypass must be increased, primarily through adversarial testing and robustness benchmarking.
 
+For models whose output drives a physical actuator, C13.1 defines how adversarial evaluation scores failure.
+
 | # | Description | Level |
 | :--------: | ------------------------------------------------------------------------------------------------------------------- | :---: |
 | **11.1.1** | **Verify that** the model has undergone alignment and safety training or fine-tuning to prevent the model from generating disallowed content categories. | 1 |

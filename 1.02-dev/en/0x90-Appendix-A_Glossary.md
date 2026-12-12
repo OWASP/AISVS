@@ -4,6 +4,10 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 
 * **Action Chain** – A bounded set of related agent actions and their execution dependencies for a task, whether executed as multiple steps by one agent or delegated across multiple agents. The cumulative chain includes the original actions and all subsequent expansions.
 
+* **Action Chunking** – A control-policy design in which the model predicts a sequence of future actions in one inference call and the system executes several of them from a queue before the next inference call.
+
+* **Actuated State** – The physical state of a system that a model controls, such as joint positions, end-effector pose, velocities, and contact forces, as measured by the robot or computed by a simulator rather than reported by the model.
+
 * **Adapter** – A lightweight module (e.g., LoRA, QLoRA) added to a pre-trained model to specialize its behavior on a specific task without modifying the original weights.
 
 * **Adversarial Example** – An input deliberately crafted to cause an AI model to make a mistake, often by adding subtle perturbations imperceptible to humans.
@@ -108,6 +112,8 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 
 * **Embeddings** – Dense vector representations of data (text, images, etc.) that capture semantic meaning in a high-dimensional space.
 
+* **Embodied AI System** – An AI system whose model output drives a physical actuator, such as a robot arm, a mobile robot, or another machine that moves.
+
 * **Excessive Agency** – A vulnerability class in which an AI agent is granted more capability, permission, or autonomy than its task requires, allowing benign or manipulated behavior to cause disproportionate harm. Mitigated by least privilege, scoped tools, and human-in-the-loop approval for high-impact actions.
 
 * **Execution Context** – The circumstances in which an agent action runs, such as the agent instance, session or action chain, and target host or environment. An approval bound to its execution context cannot be reused for the same action in a different context.
@@ -151,6 +157,8 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 * **JWT (JSON Web Token)** – A compact, self-contained token format for securely transmitting identity and authorization claims between parties, signed to ensure integrity.
 
 * **k-anonymity** – A privacy property where each record in a dataset is indistinguishable from at least k-1 other records with respect to certain identifying attributes.
+
+* **Keep-Out Region** – A region of a machine's workspace that the machine, or a specified part of it such as the end effector, must not enter.
 
 * **Kill-Switch** – A mechanism to immediately halt AI model inference, agent execution, or system outputs on command or in response to a safety trigger. Kill-switches for autonomous agents must be delivered through a channel the agent runtime cannot access or suppress, so that a compromised agent cannot block its own shutdown.
 
@@ -291,6 +299,8 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 * **stdio (Standard Input/Output)** – A process communication mechanism using standard input, output, and error streams, used in MCP as a local-only transport restricted to single-process, same-machine communication.
 
 * **Steganography** – The practice of hiding data within other media (images, audio, video) in a way that is not apparent to observers, used as an attack vector to smuggle payloads past content filters.
+
+* **Stop Category** – A defined way of bringing a machine to standstill that specifies whether power to the actuators is removed or maintained during and after stopping, such as stop categories 0, 1, and 2 in IEC 60204-1.
 
 * **Strong Authentication** – Authentication that resists credential theft and replay by requiring at least two factors (knowledge, possession, inherence) and phishing-resistant mechanisms such as FIDO2/WebAuthn, certificate-based service auth, or short-lived tokens.
 
