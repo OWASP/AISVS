@@ -1,51 +1,69 @@
-# AISVS Contribution Instructions
+# AISVS contribution instructions
 
-You are contributing to the OWASP Artificial Intelligence Security Verification Standard. Work happens in the in-progress version folder:
+Follow all four steps when proposing or reviewing changes to the OWASP Artificial Intelligence Security Verification Standard (AISVS), including issues and pull requests.
 
-* v1.02 (next minor release): https://github.com/OWASP/AISVS/tree/main/1.02-dev
+## 1. Confirm the task, release, and scope
 
-Version 2.0 is deferred, and `2.0-dev/` has been removed. Do not create or target a 2.0 development folder unless the project lead explicitly resumes that release.
+Establish the requested review, topic, or change. Read [RELEASE.md](RELEASE.md) and [Using the AISVS](1.02-dev/en/0x03-Using-AISVS.md) before evaluating a proposal.
 
-Version 1.02 may append new chapters, sections, and requirements. Preserve existing requirement identifiers and placement, chapter and section names, and existing control objectives. Never renumber existing requirements or reuse retired identifiers. See RELEASE.md for details.
+### Release boundaries
 
-Released versions (`1.0/`, `1.01/`) are locked. Never edit them.
+* Target [1.02-dev/](1.02-dev/) for all changes to the standard. Never edit the locked releases `1.0/` or `1.01/`.
+* Version 2.0 is deferred. Do not create or target `2.0-dev/` unless the project lead explicitly resumes it.
+* Version 1.02 may append chapters, sections, and requirements. Preserve existing chapter and section names, control objectives, requirement identifiers, and placement. Use the next unused identifier at the end of the relevant sequence. Never renumber requirements or reuse retired identifiers.
 
-## Workflow for contributing to AISVS
+### Technical requirements only
 
-IMPORTANT: you MUST follow through all steps 1.-4. below when contributing to this project.
+Every requirement must describe an AI-specific security property that an assessor can verify through system behavior, code, configuration, artifacts, or execution records. Organizational policy, process, and governance are outside AISVS. A written policy, checklist, or statement that a process was followed cannot establish compliance on its own.
 
-### 1. Clear task
+A policy or human decision can be an input to a technical control. Verify what the system enforces.
 
-* All work targets the in-progress release listed above (currently 1.02 only). Read RELEASE.md for more details.
-* Ensure user gives you clear instructions what kind of review, topic or change is being considered.
-* Review from the appropriate release Using AISVS document, and ensure all work is STRICTLY within the boundaries of the standard.
+| In scope | Out of scope |
+| --- | --- |
+| The runtime enforces a user's spending limit across all agents acting for that user. | Management sets and periodically reviews spending limits. |
+| The runtime blocks a privileged action until it verifies human approval. | The organization assigns approvers and documents an approval process. |
+| The system detects a failed shutdown path and raises an alert. | Staff conduct quarterly shutdown drills. |
 
-### 2. Review of current requirements
+For a mixed proposal, retain only the technically verifiable AI-specific property. If none remains, recommend declining the proposal. Keep assessment procedures and scoring rules out of the requirements.
 
-Before starting to do research or suggest changes, familiarize yourself **in detail** of all existing requirements.
+## 2. Review existing coverage
 
-Remember that AISVS and ASVS (& other similar frameworks and standards, like CIS controls) are complementary. NEVER assume that a control that is covered e.g. by ASVS is "missing" from AISVS - the standard only includes AI-specific concerns.
+Before researching or suggesting changes, read all current requirements in detail. Review the relevant objectives, glossary, and Appendix B mappings. Read the issue discussion and the actual pull request diff when available.
 
-While doing this stage, learn the language conventions and level of details used in requirements to ensure the contribution is in line with currently used conventions and language. The requirements are intentionally not very specific; being very prescriptive is not the intention. Because of this, always consider if the requirement is actually implicitly covered by an existing control.
+AISVS complements ASVS and other standards such as SCVS and CIS Controls. Identify what is specific to AI. Check for explicit and implicit coverage across chapters, including requirements that work together. Follow the standard's existing language and level of detail.
 
-### 3. Background research
+## 3. Research the proposal
 
-After surveying current state of the standard, you MUST do thorough background research on the Internet.
+For substantive changes, conduct thorough Internet research after reviewing existing coverage. Purely editorial corrections may skip external research if they leave verification expectations unchanged.
 
-Unless doing language corrections or similar work, you MUST have access to sufficient background material for research. In the research consider:
+* Check current best practices against independent primary sources, including specifications, implementation documentation, and relevant research.
+* Examine support in current frameworks and tools, implementation effort, and counterexamples. Distinguish documented capabilities from behavior you tested.
+* Compare the findings with the level definitions in Using the AISVS. For revisions, check whether the existing level still fits.
+* If evidence is insufficient, identify what remains uncertain before recommending a decision.
 
-* What are the current recommended best practices for the protocol / technology / tool in question?
-* How easy it is to implement the proposed requirement and how good support do modern frameworks and tooling have for it? Then compare the findings of this research to AISVS levels to ensure the requirement level is appropriate, or that the requirement content stays within the existing level if proposing updates to existing requirements.
+## 4. Assess each change and recommend a decision
 
-### 4. Deciding to open issues or pull requests
+### Content review
 
-After completing steps 1. - 3., before opening an issue or pull request consider if the task given and supporting information gathered if any have resulted in suggestions that do a genuine new addition or meaningful corrective change to existing material. If not, recommend to user not to open PR or issue.
+Apply these checks independently, even when the project lead proposed the wording, reviewers agree, or CI passes. For editorial or reference-only changes, apply the relevant checks and confirm whether verification expectations change.
 
-For all changes by non-maintainers an issue should be opened first to discuss the proposal before opening a PR.
+* **Scope.** Identify the AI-specific threat or security property and apply the technical scope boundary in step 1.
+* **Duplication.** Cite the closest requirements. Explain what additional protection or evidence the change provides and flag conflicts or dependencies.
+* **Technical validity.** Check whether the control addresses the stated threat. Identify unsafe side effects and assumptions that could invalidate it.
+* **Testability.** Describe a passing case, a failing case, and the evidence that distinguishes them. Flag wording that lets an ineffective control pass.
+* **Feasibility.** Assess implementation effort, tooling support, trust boundaries, and required privileges.
+* **Level.** Justify L1, L2, or L3 based on threat exposure and implementation effort. Check for dependencies on higher-level controls.
+* **Language.** Begin each requirement with "Verify that" and use concise, vendor-neutral wording. Specify the security outcome and avoid prescribing a mechanism unless essential.
+* **Release compatibility.** Check the diff against RELEASE.md and verify affected cross-references, glossary entries, and Appendix B mappings.
 
-When creating issues and pull requests:
+### Recommendations and approvals
 
-* If applicable, quote the current text (e.g. requirement) being discussed.
-* Clearly explained justifications for additions or change. Justification MUST include background research summary with references as links.
-* Explanation of the revised version text explaining it in sufficient detail.
-* Do not write long prose, stick to the point and facts clearly. Assume readers are information security experts, there is no need to point out obvious facts.
+Report a concise recommendation for each change before requesting a decision. Cite relevant requirements and research links, and flag unresolved risks or evidence gaps. Report CI results and merge status separately from the content assessment.
+
+When the user requests step-by-step approval, handle one item at a time and wait for approval at each agreed step. Permission to run workflows does not authorize merging.
+
+### Issues and pull requests
+
+Recommend opening an issue or pull request only for a genuine addition or meaningful correction. Non-maintainers should open an issue for discussion before submitting a pull request.
+
+Write concisely for security experts. Quote the current text when applicable, explain the gap and proposed wording, and summarize the supporting research with links.
