@@ -267,7 +267,7 @@ Verify origin and authenticity of models, datasets, frameworks, and MCP componen
 | MCP components obtained only from trusted sources and cryptographically verified | C10.1.1 |
 | Allow-listed MCP servers only | C10.1.2 |
 | Agent skills installed only from approved sources and pinned by immutable reference to reviewed content | C9.3.10 |
-| Re-approval before loading an agent skill whose content changed since approval | C9.3.11 |
+| Re-approval before using agent skill content, wherever stored or fetched from, that changed since approval | C9.3.11 |
 | Human review before approving agent skills that bundle scripts or request tool permissions | C9.3.14 |
 
 **Common pitfalls:** treating AI BOMs as static documents rather than signed, version-controlled artifacts; not scanning pretrained weights for backdoors; pulling models from unapproved registries.
