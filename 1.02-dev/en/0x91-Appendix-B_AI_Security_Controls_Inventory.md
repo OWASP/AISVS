@@ -261,7 +261,7 @@ Verify origin and authenticity of models, datasets, frameworks, and MCP componen
 | Approved-source-only download of model weights, datasets, and fine-tuning adapters | C6.1.2 |
 | Integrity verification of every third-party model artifact | C6.1.3 |
 | Behavioral acceptance test suite passed before promotion beyond development | C6.1.4 |
-| Execution of model-repository code blocked unless reviewed code is pinned to an immutable revision | C6.1.5 |
+| Execution of model-repository code blocked unless reviewed code is pinned to an immutable revision | C6.1.6 |
 | Version-controlled, machine-readable AI BOM per model artifact (datasets, weights, licenses, data-origin statements) | C6.2.1 |
 | Cryptographic signing of AI BOMs before deployment | C6.2.2 |
 | Build-failing AI BOM completeness checks when component metadata is missing | C6.2.3 |
