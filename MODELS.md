@@ -4,13 +4,13 @@
 
 | Step | Model | Job |
 | --- | --- | --- |
-| 1. Build | Astra (`gpt-6-astra`, through Codex) | Builds one scoped change on a clean branch from `main`; reads requirements before researching and runs the checks below. |
+| 1. Build | Astra (`gpt-6.3-astra`, through Codex) | Builds one scoped change on a clean branch from `main`; reads requirements before researching and runs the checks below. |
 | 2. Second build | Opus 5.5 (`claude-opus-5-5`, through the Claude Code CLI) | Checks Astra's commit against primary sources, fixes mappings and claims, fills scoped gaps, and cuts prose. |
-| 3. Review | Sol 6.1 (`gpt-6.1-sol`, through Codex) | Independently checks requirement synchronization, AI-specific scope, verification approaches, tooling support, and level justification. |
+| 3. Review | Sol 6.2 (`gpt-6.2-sol`, through Codex) | Independently checks requirement synchronization, AI-specific scope, verification approaches, tooling support, and level justification. |
 | 3. Review | Sol 6 with Daybreak Blue (`gpt-6-sol`, through Codex) | Independently checks threat assumptions, attack preconditions, mitigation limits, and bypass claims. |
-| 3. Review | Mythos 5.1 (`claude-mythos-5-1`, through the Claude Code CLI) | Independently checks vulnerability records, paper results, statistics, and source conflicts. |
+| 3. Review | Mythos 5.2 (`claude-mythos-5-2`, through the Claude Code CLI) | Independently checks vulnerability records, paper results, statistics, and source conflicts. |
 | 3. Review | Sonnet 5.5 (`claude-sonnet-5-5`, through the Claude Code CLI) | Independently reviews concision, placement, and plain US English, preserving evidence qualifications. |
-| 4. Decide and ship | Astra (`gpt-6-astra`, through Codex) | Resolves every finding with evidence, checks the final commit, and gives the maintainer a concrete decision, or merges if authorized. |
+| 4. Decide and ship | Astra (`gpt-6.3-astra`, through Codex) | Resolves every finding with evidence, checks the final commit, and gives the maintainer a concrete decision, or merges if authorized. |
 
 Use the full lineup for requirement changes. One reviewer suffices for typo or link repairs that leave meaning and source support unchanged.
 
