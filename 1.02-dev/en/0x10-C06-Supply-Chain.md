@@ -16,6 +16,7 @@ Third-party model origins must be authenticated and checked for hidden behavior 
 | **6.1.2** | **Verify that** model weights, datasets, and fine-tuning adapters are downloaded only from approved sources. | 1 |
 | **6.1.3** | **Verify that** every third-party model artifact can be integrity-verified. | 2 |
 | **6.1.4** | **Verify that** models pass a behavioral acceptance test suite before being promoted to any non-development environment. | 2 |
+| **6.1.5** | **Verify that** each production model loader and serving runtime either prevents execution of code supplied by a model repository or permits it only from a reviewed revision pinned to an immutable commit or content digest. | 1 |
 
 ---
 
