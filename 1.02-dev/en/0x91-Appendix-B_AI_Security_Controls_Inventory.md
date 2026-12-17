@@ -182,8 +182,9 @@ Constrain, filter, and validate model outputs before they reach users or downstr
 | Detection and blocking of responses that disclose system prompt content or backend data | C7.3.2 |
 | Prevention of model-generated output triggering outbound requests | C7.3.3 |
 | Detection of hidden, encoded, or misleading output (homoglyphs, formatting, metadata, structured fields) | C7.3.4 |
+| Output controls evaluate streamed content before it is sent to the user or a downstream system, wherever the stream is split into chunks | C7.3.5 |
 
-**Common pitfalls:** enforcing stop sequences in batch mode but not on streaming output; leaking the system prompt through paraphrase; treating a confidence score as available when the provider does not expose one.
+**Common pitfalls:** enforcing stop sequences and output controls in batch mode but not on streaming output, or only after streamed chunks were sent; leaking the system prompt through paraphrase; treating a confidence score as available when the provider does not expose one.
 
 ---
 
