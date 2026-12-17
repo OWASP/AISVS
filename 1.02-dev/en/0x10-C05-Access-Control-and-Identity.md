@@ -30,6 +30,7 @@ The caller's authorization context must be enforced through AI-specific query pi
 | **5.2.5** | **Verify that** the policy decision point for agent authorization is isolated from the agent's execution environment. | 2 |
 | **5.2.6** | **Verify that** privileged access to model weights, training pipelines, and production AI configuration is granted just in time, with a defined maximum session duration and automatic expiry. Zero Standing Privilege (ZSP) to these resources is encouraged. | 3 |
 | **5.2.7** | **Verify that** data classification labels propagate to downstream resources (embeddings, prompt caches, model outputs). | 3 |
+| **5.2.8** | **Verify that** the application blocks shared delivery of an AI-generated response unless the disclosure rules for the data used to generate it permit sharing the response with every principal who can read it at the destination at delivery time. | 2 |
 
 ---
 

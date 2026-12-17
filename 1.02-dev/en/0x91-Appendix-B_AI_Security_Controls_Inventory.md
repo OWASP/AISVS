@@ -40,6 +40,7 @@ Enforce access decisions across users, agents, tools, and resources using policy
 | Post-inference filtering so responses exclude data the requester is not entitled to receive | C5.2.4 |
 | Policy decision point isolated from the agent execution environment | C5.2.5 |
 | Just-in-time privileged access to model weights, training pipelines, and production configuration with automatic expiry | C5.2.6 |
+| Shared delivery of an AI-generated response blocked unless disclosure rules for the source data permit sharing with every principal who can read it at the destination at delivery time | C5.2.8 |
 | Fine-grained, runtime-enforced authorization of agent actions (which tools, which parameter values) | C9.5.1 |
 | Integrity-protected, scope-limited delegation token propagated to every downstream call | C9.5.2 |
 | Access-control decisions enforced by application logic or a policy engine, never by the model | C9.5.3 |
@@ -53,7 +54,7 @@ Enforce access decisions across users, agents, tools, and resources using policy
 | MCP proxy servers sharing an upstream OAuth client identity do not let one MCP client inherit another client's authorization | C10.4.9 |
 | Tool permissions declared by an agent skill honored only when granted by a user, administrator, or administrator-defined policy, not by skill, project, or workspace settings or a scanner verdict alone | C9.3.12 |
 
-**Common pitfalls:** relying on the service account's permissions instead of the caller's; letting model-generated output drive authorization; not re-checking authorization when context changes mid-session.
+**Common pitfalls:** relying on the service account's permissions instead of the caller's; posting requester-authorized AI responses into shared channels without checking every reader's permissions; letting model-generated output drive authorization; not re-checking authorization when context changes mid-session.
 
 ---
 
