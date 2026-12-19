@@ -40,6 +40,7 @@ Enforce access decisions across users, agents, tools, and resources using policy
 | Post-inference filtering so responses exclude data the requester is not entitled to receive | C5.2.4 |
 | Policy decision point isolated from the agent execution environment | C5.2.5 |
 | Just-in-time privileged access to model weights, training pipelines, and production configuration with automatic expiry | C5.2.6 |
+| Shared delivery of an AI-generated response blocked unless disclosure rules for the source data permit sharing with every principal who can read it at the destination at delivery time | C5.2.8 |
 | Fine-grained, runtime-enforced authorization of agent actions (which tools, which parameter values) | C9.5.1 |
 | Integrity-protected, scope-limited delegation token propagated to every downstream call | C9.5.2 |
 | Access-control decisions enforced by application logic or a policy engine, never by the model | C9.5.3 |
@@ -53,7 +54,7 @@ Enforce access decisions across users, agents, tools, and resources using policy
 | MCP proxy servers sharing an upstream OAuth client identity do not let one MCP client inherit another client's authorization | C10.4.9 |
 | Tool permissions declared by an agent skill honored only when granted by a user, administrator, or administrator-defined policy, not by skill, project, or workspace settings or a scanner verdict alone | C9.3.12 |
 
-**Common pitfalls:** relying on the service account's permissions instead of the caller's; letting model-generated output drive authorization; not re-checking authorization when context changes mid-session.
+**Common pitfalls:** relying on the service account's permissions instead of the caller's; posting requester-authorized AI responses into shared channels without checking every reader's permissions; letting model-generated output drive authorization; not re-checking authorization when context changes mid-session.
 
 ---
 
@@ -83,7 +84,7 @@ Protect data and secrets at rest, in transit, and in the model's observable cont
 | Integrity protection of training data while stored and transferred | C1.1.3 |
 | Redaction, anonymization, or encryption of sensitive information in labels before use in any labeling artifact | C1.2.3 |
 | Encryption of locally stored model weights and sensitive parameters using hardware-backed key stores or secure enclaves | C4.3.4 |
-| Encryption at rest of models packaged in mobile, IoT, or embedded apps, decrypted only inside a trusted runtime or secure enclave | C4.3.5 |
+| Encrypted storage of models packaged in mobile, IoT, or embedded apps, with neither a plaintext copy of the model nor decryption key material (including inputs sufficient to derive the key) recoverable from the app package or persistent storage | C4.3.5 |
 | Secure-aggregation parameters (reconstruction threshold, expected participant count, documented collusion bound) configured within the conditions of the protocol's published security analysis for the declared adversary model | C4.3.6 |
 | Aggregation server never obtains an aggregate, even transiently, combining fewer contributions than the minimum derived from the protocol's security analysis | C4.3.7 |
 | Secrets and credentials kept out of the model's observable context (context window, system prompts, tool-call parameters) | C9.5.4 |
@@ -104,7 +105,6 @@ Verify authenticity and detect tampering of models, artifacts, messages, tool de
 | Cryptographic integrity for labeling artifacts | C1.2.2 |
 | Cryptographic signing of all model artifacts (weights, configs, tokenizers, base models, fine-tunes, adapters, safety/policy models) | C3.1.2 |
 | Signature verification at deployment admission and on load | C3.1.3 |
-| Signed edge/mobile model packages with on-device signature or checksum validation before load | C4.3.2 |
 | Cryptographic binding of agent-initiated actions to each step of the execution chain for non-repudiation | C9.4.2 |
 | Integrity protection of agent state persisted between invocations | C9.4.4 |
 | Signed MCP tool responses with a unique nonce and timestamp for replay defense | C10.4.6 |
@@ -182,8 +182,9 @@ Constrain, filter, and validate model outputs before they reach users or downstr
 | Detection and blocking of responses that disclose system prompt content or backend data | C7.3.2 |
 | Prevention of model-generated output triggering outbound requests | C7.3.3 |
 | Detection of hidden, encoded, or misleading output (homoglyphs, formatting, metadata, structured fields) | C7.3.4 |
+| Output controls evaluate streamed content before it is sent to the user or a downstream system, wherever the stream is split into chunks | C7.3.5 |
 
-**Common pitfalls:** enforcing stop sequences in batch mode but not on streaming output; leaking the system prompt through paraphrase; treating a confidence score as available when the provider does not expose one.
+**Common pitfalls:** enforcing stop sequences and output controls in batch mode but not on streaming output, or only after streamed chunks were sent; leaking the system prompt through paraphrase; treating a confidence score as available when the provider does not expose one.
 
 ---
 
@@ -212,6 +213,7 @@ Isolate models, tools, agents, and hardware workloads to contain failures and pr
 | Allow-list of serialization formats that do not permit code execution during deserialization | C4.1.2 |
 | Workload attestation before model loading | C4.1.3 |
 | Confidential inference protecting model weights at runtime through isolated execution | C4.1.4 |
+| Chat-template rendering prevents arbitrary code execution and access to resources beyond its input data | C4.1.5 |
 | Trusted execution environment with hardware-enforced isolation, memory encryption, and integrity protection | C4.2.2 |
 | GPU integrity validation via hardware attestation before each workload | C4.2.3 |
 | GPU memory partitioning with sanitization between jobs | C4.2.4 |
@@ -261,6 +263,7 @@ Verify origin and authenticity of models, datasets, frameworks, and MCP componen
 | Approved-source-only download of model weights, datasets, and fine-tuning adapters | C6.1.2 |
 | Integrity verification of every third-party model artifact | C6.1.3 |
 | Behavioral acceptance test suite passed before promotion beyond development | C6.1.4 |
+| Chat template pinned to a reviewed content digest; mismatched artifact or request templates rejected | C6.1.5 |
 | Execution of model-repository code blocked unless reviewed code is pinned to an immutable revision | C6.1.6 |
 | Version-controlled, machine-readable AI BOM per model artifact (datasets, weights, licenses, data-origin statements) | C6.2.1 |
 | Cryptographic signing of AI BOMs before deployment | C6.2.2 |
@@ -268,7 +271,7 @@ Verify origin and authenticity of models, datasets, frameworks, and MCP componen
 | MCP components obtained only from trusted sources and cryptographically verified | C10.1.1 |
 | Allow-listed MCP servers only | C10.1.2 |
 | Agent skills installed only from approved sources and pinned by immutable reference to reviewed content | C9.3.10 |
-| Re-approval before loading an agent skill whose content changed since approval | C9.3.11 |
+| Re-approval before using agent skill content, wherever stored or fetched from, that changed since approval | C9.3.11 |
 | Human review before approving agent skills that bundle scripts or request tool permissions | C9.3.14 |
 
 **Common pitfalls:** treating AI BOMs as static documents rather than signed, version-controlled artifacts; not scanning pretrained weights for backdoors; pulling models from unapproved registries.
@@ -431,7 +434,7 @@ Require human approval for high-impact actions and provide reliable, exercised s
 | Approval gates enforcing the highest-impact reversibility classification across action chains established outside the gated agent's control | C9.2.10 |
 | Blocking execution beyond an approved action chain until new approval enforces the highest-impact reversibility classification across the cumulative chain | C9.2.11 |
 | Approval requests showing each earlier attempt at the same tool and target for the same user within a defined period, with its recorded outcome (executed, not executed, unknown), unconfirmed outcomes shown as unknown | C9.2.12 |
-| Manual kill-switch to immediately halt model inference and outputs | C9.6.1 |
+| Manual kill-switch that immediately halts model inference and outputs when activated | C9.6.1 |
 | Fail-closed blocking of a pending action when a human-approval gate is not satisfied within the defined time | C9.6.2 |
 | Kill-switch commands delivered through an out-of-band channel isolated from the agent runtime | C9.6.3 |
 | Independent monitoring of the kill-switch command path for loss of connectivity or authorization, with alerts the agent runtime cannot suppress for path failures or monitoring interruptions | C9.6.4 |

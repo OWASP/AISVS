@@ -46,6 +46,8 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 
 * **Chain of Thought** – A technique for improving reasoning in language models by generating intermediate reasoning steps before producing a final answer.
 
+* **Chat Template** – A program, commonly written in Jinja2, that converts structured messages into the token sequence an inference engine sends to a model. A chat template may be supplied by a model artifact or configured by the operator. See also: Prompt Template, Tokenizer.
+
 * **CI/CD (Continuous Integration / Continuous Deployment)** – A software engineering practice that automates building, testing, and deploying code changes, used in AI systems for model and pipeline deployment.
 
 * **Circuit Breaker** – A mechanism that automatically halts AI system operations when specific risk thresholds are exceeded, such as runaway agent loops or budget exhaustion.
@@ -218,13 +220,17 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 
 * **Policy-as-Code** – The practice of defining security and compliance policies in machine-readable code that can be version-controlled, tested, and automatically enforced in CI/CD pipelines.
 
+* **Principal** – An identity, such as a user, service, organization, or agent instance, that can be authenticated and granted permissions, quotas, and rate limits. An agent acting on a principal's behalf is bound by that principal's grants.
+
 * **Privacy-Preserving Machine Learning (PPML)** – Techniques and methods to train and deploy ML models while protecting the privacy of the training data.
 
 * **Prompt Injection** – An attack where malicious instructions are embedded in inputs to override a model's intended behavior.
 
-* **Prompt Template** – A structured text pattern used to construct prompts submitted to an AI model, containing fixed instructions, variable placeholders for user inputs, and formatting directives. Prompt templates are AI-specific configuration artifacts that require version control, integrity protection, and access controls equivalent to source code.
+* **Prompt Template** – A structured text pattern used to construct prompts submitted to an AI model, containing fixed instructions, variable placeholders for user inputs, and formatting directives. Prompt templates are AI-specific configuration artifacts that require version control, integrity protection, and access controls equivalent to source code. See also: Chat Template.
 
 * **Quantization** – A post-training compression technique that reduces model weight precision (e.g., from 32-bit to 8-bit or 4-bit integers) to decrease memory footprint and inference latency. Quantization can alter model behavior, requiring safety and robustness properties to be re-evaluated after application.
+
+* **Quarantine** – Holding content that has been flagged as suspicious, such as an anomalous vector or a document crafted to manipulate retrieval, in a separate state where it is retained for review but excluded from production indices and retrieval results.
 
 * **RAG (Retrieval-Augmented Generation)** – A technique that enhances large language models by retrieving relevant information from external knowledge sources before generating a response.
 
@@ -237,6 +243,8 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 * **Re-identification Risk** – The probability that an individual can be identified from a supposedly anonymized dataset, measured against defined thresholds.
 
 * **Remote Attestation** – A mechanism by which a trusted execution environment provides cryptographic proof to a remote party that specific code is running in a genuine, unmodified TEE.
+
+* **requestState** – An opaque string that an MCP server returns in an interim result of a multi round-trip request, which the client must send back unchanged when it retries the original request. Because it passes through the client, the server treats it as attacker-controlled input.
 
 * **Reversibility Classification** – A trusted classification of a high-impact agent action by how hard its effect is to undo, along the scale read-only, reversible, externally reversible, or irreversible. A _trusted_ classification is a classification created, maintained and stored outside of the agent's control.
 
@@ -280,11 +288,15 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 
 * **Skill** – A package of natural-language instructions, optionally with scripts and resource files, that an agent discovers and loads on demand to extend its behavior for a task, for example a directory containing a `SKILL.md` file under the [Agent Skills specification](https://agentskills.io/specification). Other formats that an agent loads as instructions from a file or package, such as custom commands or rule files, are treated the same way.
 
+* **Skill Content** – The instructions, scripts, and resources a skill directs the agent to load and act on as instructions or code, whether bundled in the skill package or fetched at runtime from a location the skill references. Material the agent handles as untrusted data, including data retrieved while carrying out a user's task, is not skill content. A change is judged against the content recorded at approval, for example by a cryptographic digest. See also: Skill.
+
 * **SLSA (Supply-chain Levels for Software Artifacts)** – A security framework defining incremental levels of supply chain integrity guarantees, from basic build-process documentation to fully reproducible, hermetically sealed builds with authenticated artifact provenance. Referenced by AISVS for AI model and artifact supply chain controls.
 
 * **SOC (Security Operations Center)** – A team or facility responsible for monitoring, detecting, analyzing, and responding to security incidents. In AISVS, SOC teams consume AI security event logs for correlation, triage, and incident response.
 
 * **SPDX (Software Package Data Exchange)** – An open standard for communicating software and AI component bill of materials information, including component origin, licensing, and security references.
+
+* **Special Token** – A token reserved in a model's tokenizer vocabulary for control purposes, such as marking message roles, turn boundaries, or tool calls, rather than representing ordinary text. If user-supplied content can produce special tokens, it can change how the model interprets the conversation.
 
 * **SSE (Server-Sent Events)** – A web technology that enables a server to push real-time updates to a client over an HTTP connection, used as a transport mechanism in MCP.
 
@@ -292,9 +304,13 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 
 * **Steganography** – The practice of hiding data within other media (images, audio, video) in a way that is not apparent to observers, used as an attack vector to smuggle payloads past content filters.
 
+* **Streamable HTTP** – The MCP transport for remote servers, in which the client sends each JSON-RPC message as an HTTP POST to a single server endpoint and the server responds with JSON or an SSE stream. It replaced the earlier HTTP+SSE transport. See also: SSE.
+
 * **Strong Authentication** – Authentication that resists credential theft and replay by requiring at least two factors (knowledge, possession, inherence) and phishing-resistant mechanisms such as FIDO2/WebAuthn, certificate-based service auth, or short-lived tokens.
 
 * **Supply Chain Attack** – Compromising a system by targeting less-secure elements in its supply chain, such as third-party libraries, datasets, or pre-trained models.
+
+* **Swarm** – A group of agent instances working on the same task or under the same orchestration, often started and stopped dynamically, that may need to be controlled as a whole, for example by a kill-switch that halts every instance at once. See also: Multi-agent System.
 
 * **Synthetic Data** – Artificially generated data that preserves the statistical properties of real data while containing no actual individual records, used to protect privacy during model training and testing.
 
