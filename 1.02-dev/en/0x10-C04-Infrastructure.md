@@ -35,12 +35,12 @@ AI-specific hardware components, including GPUs, TPUs, and specialized AI accele
 
 ## C4.3 Edge & Distributed AI Security
 
-Distributed AI deployments, including edge computing, federated learning, and multi-site architectures, must be secured.
+Distributed AI deployments, including edge computing, federated learning, and multi-site architectures, must be secured. Requirements 3.1.2 and 3.1.3 apply to models loaded on edge and mobile devices, including models updated separately from the application.
 
 | # | Description | Level |
 | :--------: | ------------------------------------------------------------------------------------------ | :---: |
 | **4.3.1** | **Verify that** edge AI devices authenticate to central infrastructure using strong authentication mechanisms. | 1 |
-| **4.3.2** | **Verify that** models deployed to edge or mobile devices are cryptographically signed during packaging, and that the on-device runtime validates these signatures or checksums before loading or inference. | 2 |
+| **4.3.2** | Requirement removed. | |
 | **4.3.3** | **Verify that** inference runtimes enforce process, memory, and file access isolation. | 3 |
 | **4.3.4** | **Verify that** model weights and sensitive parameters stored locally are encrypted using hardware-backed key stores or secure enclaves. | 3 |
 | **4.3.5** | **Verify that** models packaged within mobile, IoT, or embedded applications are stored encrypted, and that neither a plaintext copy of the model nor decryption key material (including inputs sufficient to derive the key) is recoverable from the app package or the application's persistent storage. | 3 |

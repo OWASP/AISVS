@@ -104,7 +104,6 @@ Verify authenticity and detect tampering of models, artifacts, messages, tool de
 | Cryptographic integrity for labeling artifacts | C1.2.2 |
 | Cryptographic signing of all model artifacts (weights, configs, tokenizers, base models, fine-tunes, adapters, safety/policy models) | C3.1.2 |
 | Signature verification at deployment admission and on load | C3.1.3 |
-| Signed edge/mobile model packages with on-device signature or checksum validation before load | C4.3.2 |
 | Cryptographic binding of agent-initiated actions to each step of the execution chain for non-repudiation | C9.4.2 |
 | Integrity protection of agent state persisted between invocations | C9.4.4 |
 | Signed MCP tool responses with a unique nonce and timestamp for replay defense | C10.4.6 |
