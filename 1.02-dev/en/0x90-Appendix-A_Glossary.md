@@ -286,6 +286,8 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 
 * **Skill** – A package of natural-language instructions, optionally with scripts and resource files, that an agent discovers and loads on demand to extend its behavior for a task, for example a directory containing a `SKILL.md` file under the [Agent Skills specification](https://agentskills.io/specification). Other formats that an agent loads as instructions from a file or package, such as custom commands or rule files, are treated the same way.
 
+* **Skill Content** – The instructions, scripts, and resources a skill directs the agent to load and act on as instructions or code, whether bundled in the skill package or fetched at runtime from a location the skill references. Material the agent handles as untrusted data, including data retrieved while carrying out a user's task, is not skill content. A change is judged against the content recorded at approval, for example by a cryptographic digest. See also: Skill.
+
 * **SLSA (Supply-chain Levels for Software Artifacts)** – A security framework defining incremental levels of supply chain integrity guarantees, from basic build-process documentation to fully reproducible, hermetically sealed builds with authenticated artifact provenance. Referenced by AISVS for AI model and artifact supply chain controls.
 
 * **SOC (Security Operations Center)** – A team or facility responsible for monitoring, detecting, analyzing, and responding to security incidents. In AISVS, SOC teams consume AI security event logs for correlation, triage, and incident response.
