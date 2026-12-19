@@ -213,6 +213,7 @@ Isolate models, tools, agents, and hardware workloads to contain failures and pr
 | Allow-list of serialization formats that do not permit code execution during deserialization | C4.1.2 |
 | Workload attestation before model loading | C4.1.3 |
 | Confidential inference protecting model weights at runtime through isolated execution | C4.1.4 |
+| Chat-template rendering prevents arbitrary code execution and access to resources beyond its input data | C4.1.5 |
 | Trusted execution environment with hardware-enforced isolation, memory encryption, and integrity protection | C4.2.2 |
 | GPU integrity validation via hardware attestation before each workload | C4.2.3 |
 | GPU memory partitioning with sanitization between jobs | C4.2.4 |
@@ -262,6 +263,7 @@ Verify origin and authenticity of models, datasets, frameworks, and MCP componen
 | Approved-source-only download of model weights, datasets, and fine-tuning adapters | C6.1.2 |
 | Integrity verification of every third-party model artifact | C6.1.3 |
 | Behavioral acceptance test suite passed before promotion beyond development | C6.1.4 |
+| Chat template pinned to a reviewed content digest; mismatched artifact or request templates rejected | C6.1.5 |
 | Version-controlled, machine-readable AI BOM per model artifact (datasets, weights, licenses, data-origin statements) | C6.2.1 |
 | Cryptographic signing of AI BOMs before deployment | C6.2.2 |
 | Build-failing AI BOM completeness checks when component metadata is missing | C6.2.3 |
