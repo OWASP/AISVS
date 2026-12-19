@@ -264,6 +264,7 @@ Verify origin and authenticity of models, datasets, frameworks, and MCP componen
 | Integrity verification of every third-party model artifact | C6.1.3 |
 | Behavioral acceptance test suite passed before promotion beyond development | C6.1.4 |
 | Chat template pinned to a reviewed content digest; mismatched artifact or request templates rejected | C6.1.5 |
+| Production model loaders and serving runtimes use a commit hash or content digest to ensure they run only the version of repository code that passed review | C6.1.6 |
 | Version-controlled, machine-readable AI BOM per model artifact (datasets, weights, licenses, data-origin statements) | C6.2.1 |
 | Cryptographic signing of AI BOMs before deployment | C6.2.2 |
 | Build-failing AI BOM completeness checks when component metadata is missing | C6.2.3 |
