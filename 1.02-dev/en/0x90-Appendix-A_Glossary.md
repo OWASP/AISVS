@@ -218,6 +218,8 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 
 * **Policy-as-Code** – The practice of defining security and compliance policies in machine-readable code that can be version-controlled, tested, and automatically enforced in CI/CD pipelines.
 
+* **Principal** – An identity, such as a user, service, organization, or agent instance, that can be authenticated and granted permissions, quotas, and rate limits. An agent acting on a principal's behalf is bound by that principal's grants.
+
 * **Privacy-Preserving Machine Learning (PPML)** – Techniques and methods to train and deploy ML models while protecting the privacy of the training data.
 
 * **Prompt Injection** – An attack where malicious instructions are embedded in inputs to override a model's intended behavior.
@@ -225,6 +227,8 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 * **Prompt Template** – A structured text pattern used to construct prompts submitted to an AI model, containing fixed instructions, variable placeholders for user inputs, and formatting directives. Prompt templates are AI-specific configuration artifacts that require version control, integrity protection, and access controls equivalent to source code.
 
 * **Quantization** – A post-training compression technique that reduces model weight precision (e.g., from 32-bit to 8-bit or 4-bit integers) to decrease memory footprint and inference latency. Quantization can alter model behavior, requiring safety and robustness properties to be re-evaluated after application.
+
+* **Quarantine** – Holding content that has been flagged as suspicious, such as an anomalous vector or a document crafted to manipulate retrieval, in a separate state where it is retained for review but excluded from production indices and retrieval results.
 
 * **RAG (Retrieval-Augmented Generation)** – A technique that enhances large language models by retrieving relevant information from external knowledge sources before generating a response.
 
@@ -237,6 +241,8 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 * **Re-identification Risk** – The probability that an individual can be identified from a supposedly anonymized dataset, measured against defined thresholds.
 
 * **Remote Attestation** – A mechanism by which a trusted execution environment provides cryptographic proof to a remote party that specific code is running in a genuine, unmodified TEE.
+
+* **requestState** – An opaque string that an MCP server returns in an interim result of a multi round-trip request, which the client must send back unchanged when it retries the original request. Because it passes through the client, the server treats it as attacker-controlled input.
 
 * **Reversibility Classification** – A trusted classification of a high-impact agent action by how hard its effect is to undo, along the scale read-only, reversible, externally reversible, or irreversible. A _trusted_ classification is a classification created, maintained and stored outside of the agent's control.
 
@@ -286,15 +292,21 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 
 * **SPDX (Software Package Data Exchange)** – An open standard for communicating software and AI component bill of materials information, including component origin, licensing, and security references.
 
+* **Special Token** – A token reserved in a model's tokenizer vocabulary for control purposes, such as marking message roles, turn boundaries, or tool calls, rather than representing ordinary text. If user-supplied content can produce special tokens, it can change how the model interprets the conversation.
+
 * **SSE (Server-Sent Events)** – A web technology that enables a server to push real-time updates to a client over an HTTP connection, used as a transport mechanism in MCP.
 
 * **stdio (Standard Input/Output)** – A process communication mechanism using standard input, output, and error streams, used in MCP as a local-only transport restricted to single-process, same-machine communication.
 
 * **Steganography** – The practice of hiding data within other media (images, audio, video) in a way that is not apparent to observers, used as an attack vector to smuggle payloads past content filters.
 
+* **Streamable HTTP** – The MCP transport for remote servers, in which the client sends each JSON-RPC message as an HTTP POST to a single server endpoint and the server responds with JSON or an SSE stream. It replaced the earlier HTTP+SSE transport. See also: SSE.
+
 * **Strong Authentication** – Authentication that resists credential theft and replay by requiring at least two factors (knowledge, possession, inherence) and phishing-resistant mechanisms such as FIDO2/WebAuthn, certificate-based service auth, or short-lived tokens.
 
 * **Supply Chain Attack** – Compromising a system by targeting less-secure elements in its supply chain, such as third-party libraries, datasets, or pre-trained models.
+
+* **Swarm** – A group of agent instances working on the same task or under the same orchestration, often started and stopped dynamically, that may need to be controlled as a whole, for example by a kill-switch that halts every instance at once. See also: Multi-agent System.
 
 * **Synthetic Data** – Artificially generated data that preserves the statistical properties of real data while containing no actual individual records, used to protect privacy during model training and testing.
 
