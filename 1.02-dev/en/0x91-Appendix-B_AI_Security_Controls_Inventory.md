@@ -431,7 +431,7 @@ Require human approval for high-impact actions and provide reliable, exercised s
 | Approval gates enforcing the highest-impact reversibility classification across action chains established outside the gated agent's control | C9.2.10 |
 | Blocking execution beyond an approved action chain until new approval enforces the highest-impact reversibility classification across the cumulative chain | C9.2.11 |
 | Approval requests showing each earlier attempt at the same tool and target for the same user within a defined period, with its recorded outcome (executed, not executed, unknown), unconfirmed outcomes shown as unknown | C9.2.12 |
-| Manual kill-switch to immediately halt model inference and outputs | C9.6.1 |
+| Manual kill-switch that immediately halts model inference and outputs when activated | C9.6.1 |
 | Fail-closed blocking of a pending action when a human-approval gate is not satisfied within the defined time | C9.6.2 |
 | Kill-switch commands delivered through an out-of-band channel isolated from the agent runtime | C9.6.3 |
 | Independent monitoring of the kill-switch command path for loss of connectivity or authorization, with alerts the agent runtime cannot suppress for path failures or monitoring interruptions | C9.6.4 |
