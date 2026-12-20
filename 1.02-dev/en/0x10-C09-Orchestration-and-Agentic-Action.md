@@ -57,7 +57,7 @@ Tool and plugin execution, loading, and outputs must be constrained to prevent u
 | **9.3.8** | **Verify that** policy violations trigger automatic containment of affected tools, such as stopping their execution, isolating them, or revoking their permissions. | 3 |
 | **9.3.9** | **Verify that** services reachable from agent or tool sandboxes enforce the defined run, task, or tenant isolation policy on agent-writable state, including object names. | 2 |
 | **9.3.10** | **Verify that** agent skills are installed only from approved sources and are pinned to content that passed review by a human or an automated scanner approved by the organization, using an immutable reference such as a commit SHA or content digest rather than a branch or tag. | 2 |
-| **9.3.11** | **Verify that** the agent runtime does not load an installed skill whose instructions, scripts, or resources have changed since it was approved, until it has been approved again. | 3 |
+| **9.3.11** | **Verify that** the agent runtime does not use skill content that has changed since the skill was approved, wherever that content is stored or fetched from, until it has been approved again. | 3 |
 | **9.3.12** | **Verify that** tool permissions or approvals declared by a skill, such as `allowed-tools`, are honored only when granted by a user, an administrator, or a policy an administrator defined, and that approval settings supplied by the skill, project, or workspace, or a scanner verdict on its own, do not count as that grant. | 2 |
 | **9.3.13** | **Verify that** scripts bundled with a skill run under the same sandbox and privileges as tool execution in 9.3.1, including when the agent runs them through a general-purpose shell or code execution tool. | 2 |
 | **9.3.14** | **Verify that** skills that bundle scripts or request tool permissions are reviewed by a human before they are approved. | 3 |
@@ -101,7 +101,7 @@ Shutdown and graceful degradation paths must remain under human control, with me
 
 | # | Description | Level |
 | :--: | --- | :---: |
-| **9.6.1** | **Verify that** a manual kill-switch mechanism exists to immediately halt AI model inference and outputs. | 1 |
+| **9.6.1** | **Verify that** activating a manual kill-switch immediately halts AI model inference and outputs. | 1 |
 | **9.6.2** | **Verify that** when a human-approval gate is not satisfied within the defined approval time, the system blocks the pending action. | 2 |
 | **9.6.3** | **Verify that** kill-switch commands are implemented through an out-of-band channel that is isolated from the agent runtime. | 3 |
 | **9.6.4** | **Verify that** monitoring independent of the agent runtime detects failures in the kill-switch command path, including loss of connectivity or authorization, and that failures or interruptions in monitoring trigger alerts the agent runtime cannot suppress. | 3 |
