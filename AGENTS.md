@@ -64,6 +64,6 @@ When the user requests step-by-step approval, handle one item at a time and wait
 
 ### Issues and pull requests
 
-Recommend opening an issue or pull request only for a genuine addition or meaningful correction. Non-maintainers should open an issue for discussion before submitting a pull request.
+Recommend opening an issue or pull request only for a genuine addition or meaningful correction. Non-maintainers should open an issue for discussion before submitting a pull request - do NOT open a PR before a maintainer approved the change in the issue.
 
 Write concisely for security experts. Quote the current text when applicable, explain the gap and proposed wording, and summarize the supporting research with links.
