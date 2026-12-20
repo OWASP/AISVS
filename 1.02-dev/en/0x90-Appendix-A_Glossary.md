@@ -20,6 +20,8 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 
 * **Alignment** – The degree to which a model's behavior and outputs match human intentions, values, and safety requirements. Alignment is shaped during training through techniques such as RLHF and Constitutional AI, and is the property that adversarial attacks such as jailbreaks attempt to subvert.
 
+* **allowed-tools** – An optional, experimental field in a skill's `SKILL.md` YAML front matter that lists tools the skill declares as pre-approved to run. The skill's author sets it, and agent implementations differ in whether they treat it as a restriction, an approval, or ignore it. See also: Skill.
+
 * **AppArmor** – A Linux kernel security module that restricts program capabilities through per-program security profiles, used to sandbox AI workloads.
 
 * **Attention Map** – A visualization of which parts of an input a transformer model attends to when producing an output, used as an interpretability tool.
@@ -158,6 +160,8 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 
 * **KMS (Key Management Service)** – A managed service for creating, storing, rotating, and controlling access to cryptographic keys used to protect data and artifacts.
 
+* **KS Test (Kolmogorov–Smirnov Test)** – A non-parametric statistical test that compares two distributions by the largest distance between their cumulative distribution functions, used to detect drift in numeric input features by comparing production data with a reference sample. See also: Data Drift.
+
 * **Labeling** – The process of assigning classification tags, annotations, or ground-truth values to training data records or fields, performed by human annotators, automated systems, or a combination of both. Labeling encompasses the full annotation pipeline including annotator identity tracking, label integrity verification, and preference data collection for RLHF.
 
 * **Launch Configuration** – The declaration that determines what a local MCP server runs: the command, arguments, working directory, transport, and declared environment variables, compared as declared before interpolation. Changes to the code the command resolves to, to the contents of a referenced environment file, or to the client's sandbox policy are not launch configuration changes.
@@ -227,6 +231,8 @@ This glossary defines key AI, ML, and security terms used throughout the AISVS t
 * **Prompt Injection** – An attack where malicious instructions are embedded in inputs to override a model's intended behavior.
 
 * **Prompt Template** – A structured text pattern used to construct prompts submitted to an AI model, containing fixed instructions, variable placeholders for user inputs, and formatting directives. Prompt templates are AI-specific configuration artifacts that require version control, integrity protection, and access controls equivalent to source code. See also: Chat Template.
+
+* **PSI (Population Stability Index)** – A metric that measures how far the distribution of a feature has shifted from a reference distribution by comparing the share of values that fall into the same bins, used to detect data drift in tabular model inputs. See also: Data Drift.
 
 * **Quantization** – A post-training compression technique that reduces model weight precision (e.g., from 32-bit to 8-bit or 4-bit integers) to decrease memory footprint and inference latency. Quantization can alter model behavior, requiring safety and robustness properties to be re-evaluated after application.
 

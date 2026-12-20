@@ -177,3 +177,5 @@ Sattyam
 sattyamjjain
 Satterly
 satterly
+Kolmogorov
+Smirnov
