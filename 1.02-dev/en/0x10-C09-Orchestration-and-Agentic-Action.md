@@ -37,7 +37,7 @@ Privileged, high-impact, or hard-to-reverse agent actions must require trusted a
 | **9.2.10** | **Verify that** approval gates for multi-step or multi-agent action chains enforce the highest-impact reversibility classification present anywhere in the chain, where the chain is established by a component outside the control of the agent being gated. | 3 |
 | **9.2.11** | **Verify that** agent execution which would exceed the approved action chain is blocked until a new approval is obtained, and that the new approval enforces the highest-impact reversibility classification present across the cumulative chain. | 3 |
 | **9.2.12** | **Verify that** approval requests for a privileged or irreversible action show each earlier attempt at an action with the same tool and target, such as the same recipient, made on the same user's behalf within a defined period, with the outcome the runtime recorded for it (executed, not executed, or unknown), and that an attempt whose outcome the runtime has not confirmed is shown as unknown. | 3 |
-| **9.2.13** | **Verify that** an action or change proposed by an agent cannot be approved by the agent or by any identity whose credentials the agent can use, and that the system that performs the action enforces this rather than the agent's own configuration. | 1 |
+| **9.2.13** | **Verify that**, for a privileged or irreversible action proposed by an agent, the system that performs the action requires approval before the action takes effect, refuses that approval from the agent and from any identity whose credentials the agent can use, and does not rely on the agent's own configuration to enforce this. | 1 |
 
 ---
 
