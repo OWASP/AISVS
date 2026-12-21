@@ -50,6 +50,18 @@ Distributed AI deployments, including edge computing, federated learning, and mu
 
 ---
 
+## C4.4 Semantic Response Caching
+
+Semantic response caches that reuse generated responses for meaning-equivalent or sufficiently similar prompts must preserve the security controls and contextual restrictions that apply to a newly generated response.
+
+| # | Description | Level |
+| :--------: | ------------------------------------------------------------------ | :---: |
+| **4.4.1** | **Verify that** semantic cache hits enforce the current request's input screening, authorization context, and output controls before releasing a cached response. | 2 |
+| **4.4.2** | **Verify that** model responses containing defined prohibited sensitive data or restricted retrieved content are detected and excluded before storage in a semantic response cache. | 2 |
+| **4.4.3** | **Verify that** responses containing tool calls are excluded from semantic response caches. | 2 |
+
+---
+
 ## References
 
 * [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
