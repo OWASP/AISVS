@@ -56,8 +56,8 @@ Semantic response caches that reuse generated responses for meaning-equivalent o
 
 | # | Description | Level |
 | :--------: | ------------------------------------------------------------------ | :---: |
-| **4.4.1** | **Verify that** semantic cache hits enforce the current request's input screening, authorization context, and output controls before releasing a cached response. | 2 |
-| **4.4.2** | **Verify that** model responses containing defined prohibited sensitive data or restricted retrieved content are detected and excluded before storage in a semantic response cache. | 2 |
+| **4.4.1** | **Verify that** semantic cache hits enforce the current request's input screening and output controls, and that the requester is authorized to receive the cached response at the time of release. | 2 |
+| **4.4.2** | **Verify that** model responses containing sensitive data prohibited from caching, or derived from retrieved content whose disclosure restrictions prohibit caching, are excluded from semantic response caches before storage. | 2 |
 | **4.4.3** | **Verify that** responses containing tool calls are excluded from semantic response caches. | 2 |
 
 ---
