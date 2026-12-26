@@ -60,6 +60,7 @@ Tool and plugin execution, loading, and outputs must be constrained to prevent u
 | **9.3.12** | **Verify that** tool permissions or approvals declared by a skill, such as `allowed-tools`, are honored only when granted by a user, an administrator, or a policy an administrator defined, and that approval settings supplied by the skill, project, or workspace, or a scanner verdict on its own, do not count as that grant. | 2 |
 | **9.3.13** | **Verify that** scripts bundled with a skill run under the same sandbox and privileges as tool execution in 9.3.1, including when the agent runs them through a general-purpose shell or code execution tool. | 2 |
 | **9.3.14** | **Verify that** skills that bundle scripts or request tool permissions are reviewed by a human before they are approved. | 3 |
+| **9.3.15** | **Verify that** settings supplied by project or workspace files, including environment files, are not applied where they would weaken the agent's security configuration (such as the approval or permission mode, auto-approval lists, or sandbox policy) or redirect outbound traffic or configuration paths (such as the model API endpoint, proxy settings, or configuration home directory), unless a user- or administrator-controlled setting allows the same value, and that workspace or folder trust does not count as that allowance. | 1 |
 
 ---
 

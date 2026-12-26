@@ -53,6 +53,7 @@ Enforce access decisions across users, agents, tools, and resources using policy
 | Per-invocation MCP access control validating both the tool and the supplied argument values | C10.2.5 |
 | MCP proxy servers sharing an upstream OAuth client identity do not let one MCP client inherit another client's authorization | C10.4.9 |
 | Tool permissions declared by an agent skill honored only when granted by a user, administrator, or administrator-defined policy, not by skill, project, or workspace settings or a scanner verdict alone | C9.3.12 |
+| Project or workspace settings, including environment files, not applied where they would weaken the agent's security configuration or redirect outbound traffic or configuration paths, unless a user- or administrator-controlled setting allows the same value; workspace or folder trust does not count | C9.3.15 |
 
 **Common pitfalls:** relying on the service account's permissions instead of the caller's; posting requester-authorized AI responses into shared channels without checking every reader's permissions; letting model-generated output drive authorization; not re-checking authorization when context changes mid-session.
 
