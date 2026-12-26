@@ -49,8 +49,8 @@ Enforce access decisions across users, agents, tools, and resources using policy
 | Delegated authority never exceeding the delegating agent's current authority | C9.5.7 |
 | Delegation chains no longer than the maximum depth set by the originating principal's grant | C9.5.9 |
 | Runtime blocks an agent action when its policy decision point does not return a decision within the defined timeout | C9.5.8 |
-| Scope-filtered MCP tool discovery (tools/list returns only authorized tools) | C10.2.4 |
-| Per-invocation MCP access control validating both the tool and the supplied argument values | C10.2.5 |
+| Scope-filtered MCP discovery (tool, resource, resource template, and prompt listings and completion suggestions return only authorized entries) | C10.2.4 |
+| Per-request MCP access control for tool invocation, resource read, prompt retrieval, and completion, decided on the resolved resource and the supplied argument values | C10.2.5 |
 | MCP proxy servers sharing an upstream OAuth client identity do not let one MCP client inherit another client's authorization | C10.4.9 |
 | Tool permissions declared by an agent skill honored only when granted by a user, administrator, or administrator-defined policy, not by skill, project, or workspace settings or a scanner verdict alone | C9.3.12 |
 
@@ -246,6 +246,7 @@ Control network boundaries, transport security, and traffic flow for AI workload
 | Independent Origin and Host header validation on HTTP-based transports (DNS rebinding defense) | C10.3.3 |
 | MCP client minimum protocol-version enforcement (downgrade defense) | C10.3.4 |
 | MCP intermediaries confirm the protocol version requires header and body validation before enforcing policy on mirrored request headers | C10.3.6 |
+| MCP client OAuth discovery, registration, and token requests blocked from internal address ranges, checked on the actual connection and each redirect, with explicitly configured exceptions only | C10.4.24 |
 | Accelerator interconnects restricted to approved topologies and authenticated endpoints | C4.2.5 |
 
 **Common pitfalls:** exposing stdio or SSE transports beyond the local host; skipping Origin/Host validation and enabling DNS rebinding; accepting downgraded protocol versions.
