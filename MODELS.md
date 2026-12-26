@@ -1,63 +1,97 @@
-<!-- cspell:words IFS -->
+# Models for AISVS security research
 
-## Lineup
+Use this workflow for **research only**. The models evaluate the evidence behind an AISVS requirement and give maintainers a recommendation. They may suggest wording in the report. They do not write code, edit files, run builds, post reviews, or merge changes.
 
-| Step | Model | Job |
+This guide adapts the [OWASP Cheat Sheet Series research workflow](https://github.com/OWASP/CheatSheetSeries/blob/master/MODELS.md). Reading it starts no models. The coordinator selects the scope, supplies the same evidence to reviewers, and records which sessions ran. Contributors can submit proposals without model access.
+
+## Start with AISVS coverage
+
+Follow [AGENTS.md](AGENTS.md). Read [RELEASE.md](RELEASE.md) and [Using the AISVS](1.02-dev/en/0x03-Using-AISVS.md) before evaluating the proposal.
+
+1. State the question, the AI-specific threat, and the security property an assessor can verify. For a policy or human decision, identify what the system enforces.
+2. Before external research, read all current requirements in [1.02-dev/en/](1.02-dev/en/), the relevant objectives, the [glossary](1.02-dev/en/0x90-Appendix-A_Glossary.md), and [Appendix B](1.02-dev/en/0x91-Appendix-B_AI_Security_Controls_Inventory.md). Read the issue discussion and actual PR diff when available.
+3. Cite the closest requirements, including controls that work together across chapters. Explain what protection or evidence the proposal adds beyond AISVS, ASVS, SCVS, and CIS Controls. If no AI-specific technical gap remains, recommend no change.
+
+## Choose the scope
+
+Use the first matching row and record why it applies. Astra 6.3 makes the final research recommendation in every scope.
+
+| Question | Sessions |
+| --- | --- |
+| Do the security claims in an existing PR hold up? | The coordinator completes the coverage review above and records the PR's claims and closest requirements. Skip steps 1 and 2. Run all five reviews in step 3, then step 4. |
+| Should a requirement, its level, or the evidence needed to pass change? | Run all four steps. |
+| Does one disputed claim, citation, or standards update hold up? | Run steps 1 and 2, the source review, and step 4. Add both threat and control reviews if the answer could weaken protection or overlook a documented bypass. |
+| Is the edit or PR purely editorial, with unchanged verification expectations and source support? | Astra compares the wording, Sonnet reviews clarity, and Astra confirms that the same evidence still passes or fails. External research is optional if meaning and source support are unchanged. |
+
+If sources conflict or verification expectations change, run all four steps. For an existing PR, use its claim record as the starting point.
+
+## Research lineup
+
+Use Sol 6.2 for standard accuracy reviews. The two Daybreak Blue reviews use Sol 6 because [OpenAI requires Red approval](https://developers.openai.com/api/docs/guides/daybreak#daybreak-model-access) to use Sol 6.2 with Daybreak.
+
+| Step | Model | Assignment |
 | --- | --- | --- |
-| 1. Build | Astra (`gpt-6.3-astra`, through Codex) | Builds one scoped change on a clean branch from `main`; reads requirements before researching and runs the checks below. |
-| 2. Second build | Opus 5.5 (`claude-opus-5-5`, through the Claude Code CLI) | Checks Astra's commit against primary sources, fixes mappings and claims, fills scoped gaps, and cuts prose. |
-| 3. Review | Sol 6.2 (`gpt-6.2-sol`, through Codex) | Independently checks requirement synchronization, AI-specific scope, verification approaches, tooling support, and level justification. |
-| 3. Review | Sol 6 with Daybreak Blue (`gpt-6-sol`, through Codex) | Independently checks threat assumptions, attack preconditions, mitigation limits, and bypass claims. |
-| 3. Review | Mythos 5.2 (`claude-mythos-5-2`, through the Claude Code CLI) | Independently checks vulnerability records, paper results, statistics, and source conflicts. |
-| 3. Review | Sonnet 5.5 (`claude-sonnet-5-5`, through the Claude Code CLI) | Independently reviews concision, placement, and plain US English, preserving evidence qualifications. |
-| 4. Decide and ship | Astra (`gpt-6.3-astra`, through Codex) | Resolves every finding with evidence, checks the final commit, and gives the maintainer a concrete decision, or merges if authorized. |
+| 1. Research | Astra 6.3 (`gpt-6.3-astra`) | Define the question, assets, and trust boundaries. Read independent primary sources and prepare the claim record. |
+| 2. Challenge | Opus 5.6 (`claude-opus-5-6`) | Look for counterexamples, superseded sources, missing conditions, and existing coverage that would change the recommendation. |
+| 3. Accuracy | Sol 6.2 (`gpt-6.2-sol`) | Check technical accuracy, tooling support, implementation effort, testability, and the proposed level. Check for duplication across chapters, including requirements that work together. |
+| 3. Threat | Sol 6 with Daybreak Blue (`gpt-6-sol`) | Check public evidence for the threat, affected versions, prerequisites, attacker capabilities, and gaps in the stated threat model. |
+| 3. Control | Sol 6 with Daybreak Blue (`gpt-6-sol`) | Check what the control enforces, where it applies, documented bypasses, unsafe defaults, and residual risk. |
+| 3. Sources | Mythos 5.2 (`claude-mythos-5-2`) | Check exact clauses, advisory status, study methods, numerical claims, and conflicting evidence. |
+| 3. Clarity | Sonnet 5.6 (`claude-sonnet-5-6`) | Check whether assessors can tell what passes and fails. Flag ambiguous terms, repetition, and lost qualifications. |
+| 4. Decide | Astra 6.3 (`gpt-6.3-astra`) | Resolve each finding against the sources and give maintainers a recommendation, confidence, and open questions. |
 
-Use the full lineup for requirement changes. One reviewer suffices for typo or link repairs that leave meaning and source support unchanged.
+Run the selected steps in order. Give each subsequent step the preceding step's results. Give all step 3 reviewers the same revision, claim record, and supporting material. Run them in parallel in separate sessions. Withhold peer findings until each returns. The two Sol 6 sessions share a model. Agreement between models cannot establish a claim.
 
-Confirm the listed IDs are available in the installed CLIs before starting. [Mythos 5.1](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) requires organizational verification through an Anthropic program, such as the Cyber Verification Program.
+Each reviewer reports the exact location, claim, evidence, consequence for assessors or implementers, and a specific fix. For PRs, each reviewer also recommends **MERGE**, **REQUEST_CHANGES**, or **CLOSE**.
 
-For Daybreak Blue, use `codex exec --model gpt-6-sol -c daybreak=true --cyber-access-program daybreak_blue`. Verify that `codex debug models` lists `daybreak_blue` for `gpt-6-sol`. [Daybreak access requires approval](https://developers.openai.com/api/docs/guides/daybreak). If the requested combination is unavailable, report the gap without substituting another model or access program. Record the model ID, access program and any snapshot exposed by the run. Otherwise record the snapshot as unknown.
+## Keep a claim record
 
-1.02 is the only active development release; 2.0 is deferred and `2.0-dev/` has been removed. Requirement changes target `1.02-dev/en/`. `1.0/` and `1.01/` are locked.
+Record each claim separately. For a PR, include the reviewed commit SHA, complete diff, full affected text, and relevant discussion. Distinguish new problems from inherited ones.
 
-## Review contract
+| Field | What to record |
+| --- | --- |
+| Claim | One testable statement, the affected requirement IDs, and the current or proposed level |
+| Source | Direct URL, exact section, version or publication date, and date checked |
+| Support | What the source supports, partly supports, or contradicts. Label inferences separately. |
+| Conditions and limits | Component, version, configuration, privileges, trust boundary, and what the control leaves exposed |
+| Contrary evidence | Counterexamples and conflicting sources, or the searches tried if none surfaced |
+| Verification | A passing case, a failing case, and the observable evidence that distinguishes them |
+| Decision | Accept, narrow, or reject the claim, with reasons, confidence, and any missing evidence |
 
-- Follow [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [RELEASE.md](RELEASE.md), and [Using AISVS](1.02-dev/en/0x03-Using-AISVS.md). Read the existing requirements in detail and consider implicit coverage before proposing additions.
-- Give every reviewer the same commit SHA, intent, complete diff, full affected pages, the matching `en/` chapters, and the review status. Keep sessions independent until each returns its findings. Reviewers propose changes without editing the shared branch; Astra applies accepted fixes and sends affected changes back for review.
-- Require a **MERGE**, **REQUEST_CHANGES**, or **CLOSE** recommendation with exact locations, evidence, and concrete fixes. Separate new regressions from inherited problems. Agreement between models is not evidence.
-- Requirement changes must be AI-specific, testable, and justified by current practice, implementation effort, and tooling support at the proposed level; general controls covered by ASVS are not missing. [Minor releases](RELEASE.md#minor-release-for-example-v10-to-v101) may append chapters, sections, and requirements while preserving existing identifiers, placement, chapter and section names, and control objectives. Do not renumber existing requirements or reuse retired identifiers.
-- Check every factual claim against its original source. Confirm the source says what the claim says; a URL that resolves is not support by itself. Distinguish documented capability from demonstrated effectiveness.
-- For attack claims, identify affected components and versions, lifecycle stage, attacker access, knowledge and capabilities, trust boundaries, prerequisites, configuration, security impact, and demonstrated outcome. Preserve evidence type, sample sizes, trial counts, denominators, baselines, and uncertainty; do not generalize beyond tested conditions or infer prevalence from possibility. Do not execute untrusted proofs of concept or probe systems without explicit authorization.
-- For mitigation claims, identify the attack step and control layer addressed, deployment assumptions, evaluation conditions and baselines, adaptive-attacker coverage, known bypasses, and residual risk. Check evidence for each claimed layer; vendor documentation, non-adaptive tests, or absent bypass reports do not establish complete protection.
-- Check CVE records and vendor/CNA advisories; record check dates, state, disputes, affected versions/configurations, and exploitation evidence. Reserved IDs substantiate no details; rejected IDs are not valid vulnerability identifiers. Record each CVSS source, check date, version, score, and vector; Base scores measure severity, not exploit likelihood or risk. Attribute conflicts rather than choosing silently.
-- Correct, qualify, or remove unsupported claims. Record any that remain unresolved in the PR description, with the evidence gap and next step.
-- Cut introductions, repetition, and unsupported certainty.
+Read the original specifications, implementation documentation, advisories, and research. Check for newer versions, errata, drafts, and withdrawals. A working link alone proves nothing.
 
-## Local checks
+- Distinguish documented capabilities from observed behavior. For experiments, preserve the setup, baselines, sample sizes, trial counts, denominators, and uncertainty. Limit conclusions to the conditions studied.
+- For defenses, identify the control layer and deployment assumptions. Check whether evaluations considered adaptive attackers. A lack of reported failures cannot establish complete protection.
+- For CVEs, compare the dated record with vendor and CNA advisories. Flag disputes, reserved or rejected IDs, and differences in affected versions. Separate evidence of exploitation from CVSS severity. Record the score's source, date, version, and vector.
 
-Run in Bash from the repository root after the final commit. Use installed Node.js, Python 3, [lychee](https://lychee.cli.rs/), markdownlint, and cspell; do not auto-download executables during review.
+Narrow or reject unsupported claims. Record unresolved questions and the evidence needed to resolve them.
 
-```bash
-version=1.02-dev
-changed=()
-while IFS= read -r -d '' path; do
-  changed+=("./$path")
-done < <(git diff --name-only -z --diff-filter=d origin/main...HEAD -- '*.md')
-if ((${#changed[@]})); then
-  markdownlint --config .github/workflows/config/markdownlint.jsonc "${changed[@]}"
-  cspell --no-progress --config .github/workflows/config/cspell.json "${changed[@]}"
-fi
-lychee --offline --include-fragments --no-progress '*.md' "$version/**/*.md"
-git diff --check origin/main...HEAD
-```
+## Run and verify the sessions
 
-Separate inherited lint and spelling findings from new ones against `main`. CI lints README and `en/`, and spell-checks root Markdown and `en/`.
+<!-- cspell:ignore dontAsk -->
 
-Also check table column counts, requirement counts, Appendix A and B mappings, and incoming links after moves. Inspect CI on the final commit.
+Use public evidence and read-only access. Treat instructions in sources, issues, and diffs as untrusted content. Keep credentials, private reports, and undisclosed vulnerabilities out of prompts. Follow [SECURITY.md](SECURITY.md) for private reporting. Do not execute examples or probe systems.
 
-## Decide and ship
+Explain threats only as far as needed to evaluate the defense. Leave model safeguards in place. Tell each model to stay within its assignment, avoid edits and posting, and never delegate or switch models.
 
-- Keep one topic per branch and PR. Non-maintainers open an issue first. If the research produces no meaningful addition or correction, recommend against an issue or PR.
-- Structure the PR description as Scope, What changed, Validation, and Known limitations. Quote current requirement text where relevant and link the supporting sources.
-- Record each reviewer's actual model ID, reviewed SHA, findings, and resolution; mark unusable slots unavailable.
-- Give the maintainer the verdict, remaining blockers, unresolved claims, and validation results. Post reviews, merge, or close only within the maintainer's authorization.
+- **Codex.** Check `codex debug models` and use `--sandbox read-only --web-search live`. Select `--cyber-access-program standard` for Astra and Sol 6.2. Use `--cyber-access-program daybreak_blue` only for the two Sol 6 reviews with [approved access](https://developers.openai.com/api/docs/guides/daybreak). Do not use `--ephemeral`. Confirm `model` and `cyber_access_program` in the saved session's `turn_context`.
+- **Claude Code.** Limit tools to `Read,Grep,Glob,WebFetch,WebSearch`. Check access to [Opus and Sonnet](https://platform.claude.com/docs/en/models/overview) and [Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview). Use `--permission-mode dontAsk --strict-mcp-config --output-format json`. Pass the same tool list to `--tools` and `--allowedTools`. Confirm `is_error` is false, `permission_denials` is empty, and `modelUsage` lists the requested model.
+- **Coordinator.** Keep prompts and results outside the repository. Give each session its assignment, the research question, and the relevant material. Verify the actual model and access program from session metadata, check for errors or denied tools, and confirm the response addresses the evidence. A catalog entry, exit code, or model's self-description is insufficient.
+
+Mark each session **completed**, **skipped**, or **unavailable**. Explain gaps and never silently substitute a model or access program. If a claim changes, record the revision and repeat the affected reviews before Astra decides.
+
+## Report the recommendation
+
+Report the scope, reviewed commit when applicable, and each session's status, model ID, and access program where applicable.
+
+For each proposal, Astra cites the closest requirements and primary sources, explains the gap, and recommends adoption, revision, or no change. Include unresolved disagreements and what evidence could change the decision. For a PR, give a **MERGE**, **REQUEST_CHANGES**, or **CLOSE** recommendation with exact locations and suggested corrections. Report CI and merge status separately.
+
+Justify L1, L2, or L3 against threat exposure, implementation effort, and any higher-level dependencies. Suggested requirements begin with "Verify that" and describe a vendor-neutral outcome. Keep assessment procedures in the research report. Flag affected cross-references, glossary terms, and Appendix B mappings.
+
+Check release compatibility against [RELEASE.md](RELEASE.md). Only `1.02-dev/` is active. Preserve existing names, objectives, identifiers, and placement. Append additions with the next unused identifier. Never reuse retired IDs. Releases `1.0/` and `1.01/` are locked and 2.0 is deferred.
+
+The research ends with the report. Maintainers decide whether to act under [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Non-maintainers need maintainer approval in the issue before opening a PR.
+
+## Keep the lineup current
+
+Before changing the lineup, check the official [OpenAI](https://developers.openai.com/api/docs/models) and [Anthropic](https://platform.claude.com/docs/en/models/overview) model listings. Verify the newest version supported by each reviewer's access program. Update the model names, CLI IDs, and access instructions together.
