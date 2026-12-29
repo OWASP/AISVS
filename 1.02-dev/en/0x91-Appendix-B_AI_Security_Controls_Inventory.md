@@ -245,7 +245,7 @@ Control network boundaries, transport security, and traffic flow for AI workload
 | Independent Origin and Host header validation on HTTP-based transports (DNS rebinding defense) | C10.3.3 |
 | MCP client minimum protocol-version enforcement (downgrade defense) | C10.3.4 |
 | MCP intermediaries confirm the protocol version requires header and body validation before enforcing policy on mirrored request headers | C10.3.6 |
-| MCP client OAuth discovery, registration, and token requests blocked from internal address ranges, checked on the actual connection and each redirect, with explicitly configured exceptions only | C10.4.24 |
+| MCP client OAuth discovery, registration, and token requests blocked from internal address ranges, checked on the address actually connected to (by the client or an egress proxy) and on each redirect, with explicitly configured exceptions only | C10.4.24 |
 | Accelerator interconnects restricted to approved topologies and authenticated endpoints | C4.2.5 |
 
 **Common pitfalls:** exposing stdio or SSE transports beyond the local host; skipping Origin/Host validation and enabling DNS rebinding; accepting downgraded protocol versions.
