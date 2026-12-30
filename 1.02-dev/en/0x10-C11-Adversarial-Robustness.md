@@ -63,7 +63,7 @@ Manipulated, backdoored, or adversarial data entering the model context at infer
 
 ## References
 
-* [NIST AI 100-2e2023 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations](https://csrc.nist.gov/pubs/ai/100/2/e2023/final)
+* [NIST AI 100-2e2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations](https://csrc.nist.gov/pubs/ai/100/2/e2025/final)
 * [OWASP LLM05:2026 Data and Model Poisoning](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM05_DataModelPoisoning.md)
 * [MITRE ATLAS: Evade AI Model (AML.T0015)](https://atlas.mitre.org/techniques/AML.T0015)
 * [MITRE ATLAS: Poison AI Model](https://atlas.mitre.org/techniques/AML.T0147)
