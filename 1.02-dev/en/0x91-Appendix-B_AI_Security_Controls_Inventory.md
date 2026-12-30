@@ -158,7 +158,7 @@ Screen prompts and training content against policy before they reach the model o
 
 | Control / Technique | Requirement IDs |
 | --- | --- |
-| Inbound content classification (violence, self-harm, hate, sexual) against configurable thresholds, with rejection or sanitization before model context | C2.2.1 |
+| Inbound content classification (violence, self-harm, hate, sexual) against configurable thresholds, with rejection or sanitization before model context, and the prompt blocked unless a valid classification result covering the entire prompt is obtained | C2.2.1 |
 | Evaluation of content classification for unsupported languages | C2.2.2 |
 | Detection and removal of disallowed content before training | C1.3.4 |
 
@@ -178,7 +178,7 @@ Constrain, filter, and validate model outputs before they reach users or downstr
 | Confidence or uncertainty estimation for generated answers | C7.2.1 |
 | Automatic blocking or fallback when confidence drops below a defined threshold | C7.2.2 |
 | Additional verification step for responses classified as high-risk by policy | C7.2.3 |
-| Automated classifiers that scan responses and block defined harmful-content categories | C7.3.1 |
+| Automated classifiers that scan responses and block defined harmful-content categories, with response content withheld from users and downstream systems until a valid classification result covering that content is obtained | C7.3.1 |
 | Detection and blocking of responses that disclose system prompt content or backend data | C7.3.2 |
 | Prevention of model-generated output triggering outbound requests | C7.3.3 |
 | Detection of hidden, encoded, or misleading output (homoglyphs, formatting, metadata, structured fields) | C7.3.4 |

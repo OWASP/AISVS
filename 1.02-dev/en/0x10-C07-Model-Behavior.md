@@ -36,7 +36,7 @@ Technical controls must detect and remove unsafe content before it is shown to t
 
 | # | Description | Level |
 | :--------: | --------------------------------------------------------------------------------------------------------------------- | :---: |
-| **7.3.1** | **Verify that** automated classifiers scan every response and block content that matches defined harmful content categories. | 1 |
+| **7.3.1** | **Verify that** automated classifiers scan every response and block content that matches defined harmful content categories. The application withholds any response content from users and downstream systems until it obtains a valid classification result covering that content. | 1 |
 | **7.3.2** | **Verify that** output filters detect and block responses that disclose system prompt content or backend data. | 2 |
 | **7.3.3** | **Verify that** model-generated output is prevented from triggering outbound requests. | 2 |
 | **7.3.4** | **Verify that** model outputs are checked for hidden, encoded, or misleading content created through homoglyphs, formatting, metadata, or structured fields. | 3 |
