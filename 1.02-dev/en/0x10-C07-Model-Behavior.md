@@ -32,7 +32,7 @@ Potentially inaccurate or fabricated content must be detected so unreliable outp
 
 ## C7.3 Output Safety
 
-Technical controls must detect and remove unsafe content before it is shown to the user.
+Technical controls must detect and remove unsafe content before it is shown to the user. These controls also apply to readable reasoning or thinking content, including summaries, whenever it is displayed to users, returned beyond the application backend, or passed to other agents.
 
 | # | Description | Level |
 | :--------: | --------------------------------------------------------------------------------------------------------------------- | :---: |
