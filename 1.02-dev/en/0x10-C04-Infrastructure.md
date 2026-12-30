@@ -54,6 +54,6 @@ Distributed AI deployments, including edge computing, federated learning, and mu
 
 * [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 * [NIST SP 800-190: Application Container Security Guide](https://csrc.nist.gov/pubs/sp/800/190/final)
-* [NSA/CISA Kubernetes Hardening Guidance](https://www.cisa.gov/news-events/alerts/2022/03/15/updated-kubernetes-hardening-guide)
+* [NSA/CISA Kubernetes Hardening Guidance](https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF)
 * [Confidential Computing Consortium](https://confidentialcomputing.io/)
 * [MITRE ATLAS: Full AI Model Access (AML.T0044)](https://atlas.mitre.org/techniques/AML.T0044)
