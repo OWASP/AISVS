@@ -31,18 +31,24 @@ The most valuable thing you can do right now is review the released controls and
 - Is anything missing? Are there attack surfaces, failure modes, or real-world AI security concerns that are not covered?
 - Is anything duplicated? Do two controls in the same or different chapters say the same thing?
 
-If you find issues, please open a GitHub issue first before submitting a pull request, especially for changes that would alter the meaning, level, numbering, or scope of a requirement. Good issues describing the problem are just as valuable as PRs.
+Please [open a GitHub issue](https://github.com/OWASP/AISVS/issues/new/choose) first. If you are not a maintainer, wait for a maintainer to approve the proposed change in the issue before opening a pull request.
+
+### Write one requirement per security outcome
+
+Start with **Verify that** and write one short sentence. Name the component, what it must do, and when the rule applies. Use precise terms and avoid long lists or chains of clauses.
+
+**Could a system pass one part and fail another?** An application can estimate confidence in an answer and still return it when confidence is too low. That is why [C7.2.1 and C7.2.2](1.02-dev/en/0x10-C07-Model-Behavior.md#c72-hallucination-detection--mitigation) cover estimation and enforcement separately.
+
+Keep conditions that determine pass or fail in the row. Several test cases can check the same rule. Put examples in the section introduction, definitions in the glossary, and test cases in the issue or PR.
+
+Review the wording in the issue and again after PR edits. If a reviewer identifies another security outcome, check for existing coverage before adding a row. Never combine independent checks just to save an identifier.
 
 ### Other ways to contribute
 
 - **Review open PRs**: Help us catch scope overlap, wording ambiguity, or controls that are hard to test in practice.
 - **Propose missing controls**: If you know of a concrete, testable requirement that belongs in a future version of the standard and is not there yet, propose it.
-- **Fix compound requirements**: Controls that bundle two distinct testable concerns into one should be split. See our existing split PRs for examples of the expected format.
+- **Fix compound requirements**: Preserve the existing identifier for the original outcome. Append any new requirement at the end of the section and update Appendix B.
 - **Improve references**: Each chapter should reference the best available standards, frameworks, and research for its topic area.
-
-Please first log ideas, issues, or questions here: <https://github.com/OWASP/AISVS/issues>.
-
-We may also ask you to open a pull request, <https://github.com/OWASP/AISVS/pulls>, based on the discussion in the issue.
 
 ### Translations
 

@@ -53,7 +53,8 @@ Apply these checks independently, even when the project lead proposed the wordin
 * **Testability.** Describe a passing case, a failing case, and the evidence that distinguishes them. Flag wording that lets an ineffective control pass.
 * **Feasibility.** Assess implementation effort, tooling support, trust boundaries, and required privileges.
 * **Level.** Justify L1, L2, or L3 based on threat exposure and implementation effort. Check for dependencies on higher-level controls.
-* **Language.** Begin each requirement with "Verify that" and use concise, vendor-neutral wording. Specify the security outcome and avoid prescribing a mechanism unless essential.
+* **One outcome per row.** Apply the [writing guidance](CONTRIBUTING.md#write-one-requirement-per-security-outcome) before recommending issue approval and again after PR edits. If one security property can pass while another fails, recommend changes. Name the separate outcomes, check existing coverage, and propose concise wording for each gap. Never combine checks to minimize the number of identifiers.
+* **Language.** Begin with "Verify that" and write one short, vendor-neutral sentence. Name the component and its required behavior. Avoid prescribing a mechanism unless essential. Flag long lists, chained clauses, and vague nouns. Keep conditions that affect pass or fail in the row. Move examples and rationale out of it.
 * **Release compatibility.** Check the diff against RELEASE.md and verify affected cross-references, glossary entries, and Appendix B mappings.
 
 ### Recommendations and approvals
