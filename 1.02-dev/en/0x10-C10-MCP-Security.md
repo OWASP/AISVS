@@ -27,13 +27,21 @@ Callers must be authenticated and access to MCP servers authorized, following pr
 | **10.2.1** | **Verify that** MCP servers validate access tokens for each request and do not rely on transport security alone. | 1 |
 | **10.2.2** | **Verify that** MCP servers validate the presented access token's issuer, audience, expiration, and scope claims in accordance with OAuth 2.1. | 1 |
 | **10.2.3** | **Verify that** MCP servers acting as OAuth 2.1 resource servers do not store or persist access tokens or user credentials. | 1 |
-| **10.2.4** | **Verify that** MCP listings of tools, resources, resource templates, and prompts, and MCP completion suggestions, return only the entries permitted by the requester's authorized scopes, and that the listings vary only by authorization context, never by connection. | 2 |
-| **10.2.5** | **Verify that** MCP servers enforce access control on every tool invocation, resource read, prompt retrieval, and completion request, validating that the user's access token authorizes the requested item and the specific argument values supplied, and that the decision for a resource applies to the resource that URI resolution and template matching select. | 2 |
+| **10.2.4** | **Verify that** MCP tools/list returns only tools permitted by the requester's authorized scopes. | 2 |
+| **10.2.5** | **Verify that** MCP servers enforce access control on every tool invocation, validating that the user's access token authorizes both the requested tool and the specific argument values supplied. | 2 |
 | **10.2.6** | Requirement removed. | |
 | **10.2.7** | **Verify that** MCP servers only accept tokens explicitly issued for them, and do not pass tokens issued for other services through to downstream APIs. | 1 |
 | **10.2.8** | **Verify that** MCP servers protect the integrity of `requestState` that influences authorization, resource access, or business logic, and reject state that fails verification. | 1 |
 | **10.2.9** | **Verify that** MCP clients bind persisted OAuth client credentials to the issuing authorization server and do not present them to a different authorization server. | 2 |
 | **10.2.10** | **Verify that** MCP servers enforce single use server-side for `requestState` that must be consumed at most once. | 2 |
+| **10.2.11** | **Verify that** MCP list responses do not differ between connections that present the same authorization. | 2 |
+| **10.2.12** | **Verify that** MCP resource and resource template lists return only entries that the requester is authorized to discover. | 2 |
+| **10.2.13** | **Verify that** MCP prompt lists return only prompts that the requester is authorized to discover. | 2 |
+| **10.2.14** | **Verify that** MCP completion responses contain only values that the requester is authorized to discover. | 2 |
+| **10.2.15** | **Verify that** MCP servers enforce access control on every resource read. | 2 |
+| **10.2.16** | **Verify that** MCP servers enforce access control on every prompt retrieval. | 2 |
+| **10.2.17** | **Verify that** MCP servers enforce access control on every completion request. | 2 |
+| **10.2.18** | **Verify that** MCP servers give the same access decision for every URI that resolves to the same resource. | 2 |
 
 ---
 
@@ -81,7 +89,10 @@ Schema, message, and input validation must be enforced in both MCP servers and c
 | **10.4.21** | **Verify that** MCP clients open URL-mode elicitation targets so that neither the client nor the model can observe the page contents or the user's input. | 2 |
 | **10.4.22** | **Verify that** MCP clients bind the approval of a local MCP server to the launch configuration the client is about to use, and require re-approval before launching it where that configuration differs from the approved one. | 2 |
 | **10.4.23** | **Verify that** MCP clients or proxies that aggregate tools from multiple servers maintain an authoritative mapping from each tool to the server that exposed it, detect tool name collisions across servers, and disambiguate them without relying on the server's self-reported name. | 2 |
-| **10.4.24** | **Verify that** MCP clients block connections to loopback, link-local, private, and reserved addresses for OAuth discovery, registration, and token requests, including each redirect, that the check applies to the address actually connected to for the OAuth endpoint, whether the client or an egress proxy makes that connection, and that any exception is limited to explicitly configured MCP server and authorization server origins. | 2 |
+| **10.4.24** | **Verify that** MCP clients do not send OAuth discovery, registration, or token requests to loopback, link-local, private, or reserved addresses. | 2 |
+| **10.4.25** | **Verify that** MCP clients do not follow a redirect of an OAuth request to a loopback, link-local, private, or reserved address. | 2 |
+| **10.4.26** | **Verify that** the address check for an MCP client's OAuth request uses the address that the OAuth endpoint resolves to at connection time. | 2 |
+| **10.4.27** | **Verify that** MCP clients exempt only explicitly configured MCP server and authorization server origins from OAuth address restrictions. | 2 |
 
 ---
 
