@@ -443,6 +443,7 @@ Require human approval for high-impact actions and provide reliable, exercised s
 | MCP client consent and authorization bound to the approved server connection endpoint, with user re-approval before further interaction after an endpoint change | C10.4.10 |
 | Explicit user consent and full-URL display before opening a URL-mode MCP elicitation target, with no pre-fetch of the URL or its metadata | C10.4.20 |
 | Local MCP server approval bound to its launch configuration, with re-approval before launch when that configuration changes | C10.4.22 |
+| Server-supplied MCP tool annotations not used to skip or weaken approval, risk classification, or policy enforcement unless the server is explicitly designated as trusted, not merely installed or connected, with omitted annotations or hints treated most restrictively | C10.4.24 |
 
 **Common pitfalls:** documenting a high-risk action policy never wired to a runtime gate; binding approval to parameters without binding to identity or context; defaulting to fail-open when the approver does not respond; assuming an in-band kill-switch will work against a compromised agent; implementing a kill-switch that is never exercised.
 
