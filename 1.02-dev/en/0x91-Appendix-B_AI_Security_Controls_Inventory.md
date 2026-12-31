@@ -48,16 +48,11 @@ Enforce access decisions across users, agents, tools, and resources using policy
 | Delegated authority never exceeding the delegating agent's current authority | C9.5.7 |
 | Delegation chains no longer than the maximum depth set by the originating principal's grant | C9.5.9 |
 | Runtime blocks an agent action when its policy decision point does not return a decision within the defined timeout | C9.5.8 |
-| Scope-filtered MCP tool discovery (tools/list returns only authorized tools) | C10.2.4 |
+| Authorization-filtered MCP discovery lists | C10.2.4 |
 | Per-invocation MCP access control validating both the tool and the supplied argument values | C10.2.5 |
-| MCP list responses identical across connections that present the same authorization | C10.2.11 |
-| Authorization-filtered MCP resource and resource template lists | C10.2.12 |
-| Authorization-filtered MCP prompt lists | C10.2.13 |
-| Authorization-filtered MCP completion values | C10.2.14 |
-| Access control on every MCP resource read | C10.2.15 |
-| Access control on every MCP prompt retrieval | C10.2.16 |
-| Access control on every MCP completion request | C10.2.17 |
-| Same MCP access decision for every URI that resolves to the same resource | C10.2.18 |
+| MCP discovery list entries independent of the requesting connection | C10.2.11 |
+| Authorization-filtered MCP completion values | C10.2.12 |
+| MCP resource reads authorized against the resource the URI resolves to, not the URI as supplied | C10.2.13 |
 | MCP proxy servers sharing an upstream OAuth client identity do not let one MCP client inherit another client's authorization | C10.4.9 |
 | Tool permissions declared by an agent skill honored only when granted by a user, administrator, or administrator-defined policy, not by skill, project, or workspace settings or a scanner verdict alone | C9.3.12 |
 
@@ -253,9 +248,9 @@ Control network boundaries, transport security, and traffic flow for AI workload
 | Independent Origin and Host header validation on HTTP-based transports (DNS rebinding defense) | C10.3.3 |
 | MCP client minimum protocol-version enforcement (downgrade defense) | C10.3.4 |
 | MCP intermediaries confirm the protocol version requires header and body validation before enforcing policy on mirrored request headers | C10.3.6 |
-| MCP client OAuth discovery, registration, and token requests not sent to internal address ranges | C10.4.24 |
-| MCP client OAuth redirects to internal address ranges not followed | C10.4.25 |
-| MCP client OAuth address check based on the address the endpoint resolves to at connection time | C10.4.26 |
+| MCP client OAuth discovery, registration, and token requests not sent to internal address ranges by default | C10.4.24 |
+| MCP client OAuth redirects to internal address ranges not followed by default | C10.4.25 |
+| MCP client OAuth address check applied to the address actually connected to, by the client or an egress proxy | C10.4.26 |
 | MCP client OAuth address exemptions limited to explicitly configured MCP server and authorization server origins | C10.4.27 |
 | Accelerator interconnects restricted to approved topologies and authenticated endpoints | C4.2.5 |
 
