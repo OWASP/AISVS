@@ -75,12 +75,13 @@ Schema, message, and input validation must be enforced in both MCP servers and c
 | **10.4.15** | **Verify that** MCP implementations reject schemas that fail to validate due to an unresolved external `$ref` rather than treating them as permissive. | 2 |
 | **10.4.16** | **Verify that** MCP clients and intermediaries reuse cached responses marked with a private cache scope only within the authorization context that produced them, and do not cache results of multi round-trip requests. | 2 |
 | **10.4.17** | **Verify that** MCP servers mark cacheable results containing user-specific or authorization-filtered data with a private cache scope. | 2 |
-| **10.4.18** | **Verify that** MCP servers do not use form-mode elicitation to request secrets or payment credentials, and that in URL-mode elicitation the user completing the flow is the same user who initiated it. | 2 |
+| **10.4.18** | **Verify that** MCP servers do not use form-mode elicitation to request secrets or payment credentials. | 2 |
 | **10.4.19** | **Verify that** MCP servers exclude end-user credentials and personal data from URL-mode elicitation URLs, and do not issue URLs that are pre-authenticated to a protected resource. | 1 |
 | **10.4.20** | **Verify that** MCP clients require explicit user consent and display the full URL before opening any URL-mode elicitation target, and do not pre-fetch the URL or its metadata. | 2 |
 | **10.4.21** | **Verify that** MCP clients open URL-mode elicitation targets so that neither the client nor the model can observe the page contents or the user's input. | 2 |
 | **10.4.22** | **Verify that** MCP clients bind the approval of a local MCP server to the launch configuration the client is about to use, and require re-approval before launching it where that configuration differs from the approved one. | 2 |
 | **10.4.23** | **Verify that** MCP clients or proxies that aggregate tools from multiple servers maintain an authoritative mapping from each tool to the server that exposed it, detect tool name collisions across servers, and disambiguate them without relying on the server's self-reported name. | 2 |
+| **10.4.24** | **Verify that** in URL-mode elicitation, MCP servers verify that the user completing the flow is the same user who initiated it. | 2 |
 
 ---
 

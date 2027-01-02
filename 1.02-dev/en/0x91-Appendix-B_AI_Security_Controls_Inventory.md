@@ -24,6 +24,7 @@ Verify the identity of users, agents, services, edge devices, and MCP clients/se
 | MCP servers accept only tokens explicitly issued for them, and do not pass tokens for other services to downstream APIs | C10.2.7 |
 | MCP clients bind persisted OAuth client credentials to the issuing authorization server | C10.2.9 |
 | Sender-constrained MCP access tokens (mTLS or DPoP) | C10.3.5 |
+| User completing a URL-mode MCP elicitation flow verified as the user who initiated it | C10.4.24 |
 
 **Common pitfalls:** reusing end-user credentials for agent-to-agent calls; not rotating agent credentials on suspected compromise; treating transport security as a substitute for per-request token validation.
 
@@ -89,7 +90,7 @@ Protect data and secrets at rest, in transit, and in the model's observable cont
 | Secure-aggregation parameters (reconstruction threshold, expected participant count, documented collusion bound) configured within the conditions of the protocol's published security analysis for the declared adversary model | C4.3.6 |
 | Aggregation server never obtains an aggregate, even transiently, combining fewer contributions than the minimum derived from the protocol's security analysis | C4.3.7 |
 | Secrets and credentials kept out of the model's observable context (context window, system prompts, tool-call parameters) | C9.5.4 |
-| Secrets and payment credentials never requested through form-mode MCP elicitation, with the user completing a URL-mode flow verified as the user who initiated it | C10.4.18 |
+| Secrets and payment credentials never requested through form-mode MCP elicitation | C10.4.18 |
 | End-user credentials and personal data excluded from URL-mode MCP elicitation URLs, and no URL pre-authenticated to a protected resource | C10.4.19 |
 
 **Common pitfalls:** encrypting the database but not model checkpoints or embeddings; leaving model weights extractable from an app package; exposing API keys inside tool-call parameters.
